@@ -41,6 +41,19 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Seller
                 bool rated = Request.QueryString["rated"] == "1";
                 pnlSuccess.Visible = rated;
                 pnlRateForm.Visible = !rated;
+
+                if (rated)
+                {
+                    string sellerName = (Request.QueryString["sellerName"] ?? String.Empty).Trim();
+                    if (!String.IsNullOrEmpty(sellerName))
+                    {
+                        lnkViewSellerRatings.NavigateUrl = Response.ApplyAppPathModifier(
+                            "~/Pages/Seller/SellerRatings.aspx?seller="
+                            + HttpUtility.UrlEncode(sellerName)
+                            + "&showRatings=1&startIndex=0");
+                        lnkViewSellerRatings.Visible = true;
+                    }
+                }
             }
         }
 

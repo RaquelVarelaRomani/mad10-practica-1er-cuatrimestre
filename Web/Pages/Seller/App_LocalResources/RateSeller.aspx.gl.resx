@@ -24,6 +24,9 @@
   <data name="lclSuccess.Text" xml:space="preserve">
     <value>A túa valoración do vendedor rexistrouse correctamente.</value>
   </data>
+  <data name="lnkViewSellerRatings.Text" xml:space="preserve">
+    <value>Ver valoracións do vendedor</value>
+  </data>
   <data name="lnkBack.Text" xml:space="preserve">
     <value>Volver buscar produtos</value>
   </data>

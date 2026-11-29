@@ -121,6 +121,10 @@
     <Content Include="Pages\Seller\App_LocalResources\RateSeller.aspx.resx" />
     <Content Include="Pages\Seller\App_LocalResources\RateSeller.aspx.en.resx" />
     <Content Include="Pages\Seller\App_LocalResources\RateSeller.aspx.gl.resx" />
+    <Content Include="Pages\Seller\SellerRatings.aspx" />
+    <Content Include="Pages\Seller\App_LocalResources\SellerRatings.aspx.resx" />
+    <Content Include="Pages\Seller\App_LocalResources\SellerRatings.aspx.en.resx" />
+    <Content Include="Pages\Seller\App_LocalResources\SellerRatings.aspx.gl.resx" />
     <Content Include="Pages\App_LocalResources\MainPage.aspx.resx" />
     <Content Include="Pages\User\Login.aspx" />
     <Content Include="Pages\User\App_LocalResources\Login.aspx.resx" />
@@ -182,6 +186,13 @@
     </Compile>
     <Compile Include="Pages\Seller\RateSeller.aspx.designer.cs">
       <DependentUpon>RateSeller.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Seller\SellerRatings.aspx.cs">
+      <DependentUpon>SellerRatings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Seller\SellerRatings.aspx.designer.cs">
+      <DependentUpon>SellerRatings.aspx</DependentUpon>
     </Compile>
     <Compile Include="HTTP\Util\CookiesManager.cs" />
     <Compile Include="HTTP\View\ApplicationObjects\Countries.cs" />

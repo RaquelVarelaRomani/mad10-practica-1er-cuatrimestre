@@ -14,6 +14,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Seller
         protected global::System.Web.UI.WebControls.HyperLink lnkBackNotFound;
         protected global::System.Web.UI.WebControls.Panel pnlSuccess;
         protected global::System.Web.UI.WebControls.Localize lclSuccess;
+        protected global::System.Web.UI.WebControls.HyperLink lnkViewSellerRatings;
         protected global::System.Web.UI.WebControls.HyperLink lnkBackSuccess;
         protected global::System.Web.UI.WebControls.Panel pnlProductSummary;
         protected global::System.Web.UI.WebControls.Localize lclSellerLabel;

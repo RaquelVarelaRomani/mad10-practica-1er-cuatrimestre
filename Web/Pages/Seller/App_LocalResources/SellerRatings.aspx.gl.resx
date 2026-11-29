@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PageResource.Title" xml:space="preserve">
+    <value>Valoracións de vendedor</value>
+  </data>
+  <data name="lclTitle.Text" xml:space="preserve">
+    <value>Valoracións dun vendedor</value>
+  </data>
+  <data name="lclSellerLogin.Text" xml:space="preserve">
+    <value>Seudónimo do vendedor</value>
+  </data>
+  <data name="btnSearch.Text" xml:space="preserve">
+    <value>Consultar</value>
+  </data>
+  <data name="rfvSellerLogin.Text" xml:space="preserve">
+    <value>Introduce o seudónimo dun vendedor.</value>
+  </data>
+  <data name="lclNotFound.Text" xml:space="preserve">
+    <value>Non se atopou ningún vendedor con ese seudónimo.</value>
+  </data>
+  <data name="lclSellerLabel.Text" xml:space="preserve">
+    <value>Vendedor</value>
+  </data>
+  <data name="lclTotalRatings.Text" xml:space="preserve">
+    <value>Total de valoracións recibidas</value>
+  </data>
+  <data name="lclAverageScore.Text" xml:space="preserve">
+    <value>Media das valoracións</value>
+  </data>
+  <data name="noRatingsAverage" xml:space="preserve">
+    <value>Sen valoracións</value>
+  </data>
+  <data name="lnkViewRatings.Text" xml:space="preserve">
+    <value>Ver todas as valoracións</value>
+  </data>
+  <data name="lnkRateSeller.Text" xml:space="preserve">
+    <value>Valorar este vendedor</value>
+  </data>
+  <data name="lclRatingsListTitle.Text" xml:space="preserve">
+    <value>Valoracións recibidas</value>
+  </data>
+  <data name="gvRatings.EmptyDataText" xml:space="preserve">
+    <value>Este vendedor aínda non recibiu ningunha valoración.</value>
+  </data>
+  <data name="colDate.HeaderText" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="colBuyer.HeaderText" xml:space="preserve">
+    <value>Usuario</value>
+  </data>
+  <data name="colScore.HeaderText" xml:space="preserve">
+    <value>Voto</value>
+  </data>
+  <data name="colComment.HeaderText" xml:space="preserve">
+    <value>Comentario</value>
+  </data>
+  <data name="noComment" xml:space="preserve">
+    <value>-</value>
+  </data>
+  <data name="lnkPrevious.Text" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="lnkNext.Text" xml:space="preserve">
+    <value>Seguinte</value>
+  </data>
+</root>
+

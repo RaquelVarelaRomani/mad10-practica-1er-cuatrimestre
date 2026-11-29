@@ -24,6 +24,9 @@
   <data name="lclSuccess.Text" xml:space="preserve">
     <value>Your seller rating has been saved successfully.</value>
   </data>
+  <data name="lnkViewSellerRatings.Text" xml:space="preserve">
+    <value>View seller ratings</value>
+  </data>
   <data name="lnkBack.Text" xml:space="preserve">
     <value>Back to product search</value>
   </data>

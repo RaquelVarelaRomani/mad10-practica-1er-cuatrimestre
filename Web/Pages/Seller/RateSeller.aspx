@@ -24,8 +24,12 @@
                     <p class="mb-3">
                         <asp:Localize ID="lclSuccess" runat="server" meta:resourcekey="lclSuccess" />
                     </p>
-                    <asp:HyperLink ID="lnkBackSuccess" runat="server" CssClass="btn btn-outline-success btn-sm"
-                        NavigateUrl="~/Pages/Product/FindProducts.aspx" meta:resourcekey="lnkBack" />
+                    <div class="d-flex flex-wrap gap-2">
+                        <asp:HyperLink ID="lnkViewSellerRatings" runat="server" Visible="false"
+                            CssClass="btn btn-success btn-sm" meta:resourcekey="lnkViewSellerRatings" />
+                        <asp:HyperLink ID="lnkBackSuccess" runat="server" CssClass="btn btn-outline-success btn-sm"
+                            NavigateUrl="~/Pages/Product/FindProducts.aspx" meta:resourcekey="lnkBack" />
+                    </div>
                 </asp:Panel>
 
                 <asp:Panel ID="pnlProductSummary" runat="server" Visible="false"
