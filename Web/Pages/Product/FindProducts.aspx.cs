@@ -69,5 +69,16 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
             return "~/Pages/Product/FindProducts.aspx?keywords=" + HttpUtility.UrlEncode(Keyword)
                 + "&startIndex=" + startIndex.ToString(CultureInfo.InvariantCulture);
         }
+
+        protected string RateSellerUrl(object productId, object productName, object sellerName, object categoryName)
+        {
+            string url = "~/Pages/Seller/RateSeller.aspx?productId="
+                + HttpUtility.UrlEncode(Convert.ToString(productId, CultureInfo.InvariantCulture))
+                + "&productName=" + HttpUtility.UrlEncode(Convert.ToString(productName))
+                + "&sellerName=" + HttpUtility.UrlEncode(Convert.ToString(sellerName))
+                + "&categoryName=" + HttpUtility.UrlEncode(Convert.ToString(categoryName));
+
+            return Response.ApplyAppPathModifier(url);
+        }
     }
 }

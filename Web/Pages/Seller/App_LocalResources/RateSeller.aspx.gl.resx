@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PageResource.Title" xml:space="preserve">
+    <value>Valorar vendedor</value>
+  </data>
+  <data name="lclTitle.Text" xml:space="preserve">
+    <value>Valorar un vendedor</value>
+  </data>
+  <data name="lclNotFound.Text" xml:space="preserve">
+    <value>Non se atopou o produto indicado para realizar a valoración.</value>
+  </data>
+  <data name="lclSuccess.Text" xml:space="preserve">
+    <value>A túa valoración do vendedor rexistrouse correctamente.</value>
+  </data>
+  <data name="lnkBack.Text" xml:space="preserve">
+    <value>Volver buscar produtos</value>
+  </data>
+  <data name="lclSellerLabel.Text" xml:space="preserve">
+    <value>Vendedor</value>
+  </data>
+  <data name="lclProductLabel.Text" xml:space="preserve">
+    <value>Produto</value>
+  </data>
+  <data name="lclCategoryLabel.Text" xml:space="preserve">
+    <value>Categoría</value>
+  </data>
+  <data name="lclScore.Text" xml:space="preserve">
+    <value>Valoración (1 a 5)</value>
+  </data>
+  <data name="ddlScoreSelect" xml:space="preserve">
+    <value>Selecciona unha valoración...</value>
+  </data>
+  <data name="ddlScore1" xml:space="preserve">
+    <value>1 - Moi malo</value>
+  </data>
+  <data name="ddlScore2" xml:space="preserve">
+    <value>2 - Malo</value>
+  </data>
+  <data name="ddlScore3" xml:space="preserve">
+    <value>3 - Regular</value>
+  </data>
+  <data name="ddlScore4" xml:space="preserve">
+    <value>4 - Bo</value>
+  </data>
+  <data name="ddlScore5" xml:space="preserve">
+    <value>5 - Excelente</value>
+  </data>
+  <data name="rfvScore.Text" xml:space="preserve">
+    <value>Debes seleccionar unha valoración entre 1 e 5.</value>
+  </data>
+  <data name="rvScore.Text" xml:space="preserve">
+    <value>A valoración debe estar comprendida entre 1 e 5.</value>
+  </data>
+  <data name="lclComment.Text" xml:space="preserve">
+    <value>Comentario xustificativo (opcional)</value>
+  </data>
+  <data name="lclCommentHint.Text" xml:space="preserve">
+    <value>Podes engadir opcionalmente un comentario de ata 1000 caracteres xustificando a túa valoración.</value>
+  </data>
+  <data name="revCommentLength.Text" xml:space="preserve">
+    <value>O comentario non pode superar os 1000 caracteres.</value>
+  </data>
+  <data name="btnRate.Text" xml:space="preserve">
+    <value>Enviar valoración</value>
+  </data>
+  <data name="lnkCancel.Text" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="errSelfRating" xml:space="preserve">
+    <value>Non podes valorarte a ti mesmo como vendedor.</value>
+  </data>
+  <data name="errDuplicateRating" xml:space="preserve">
+    <value>Xa valoraches a este vendedor por este produto.</value>
+  </data>
+  <data name="errInvalidScore" xml:space="preserve">
+    <value>A valoración debe estar comprendida entre 1 e 5.</value>
+  </data>
+  <data name="errCommentLength" xml:space="preserve">
+    <value>O comentario xustificativo non pode superar os 1000 caracteres.</value>
+  </data>
+</root>
+

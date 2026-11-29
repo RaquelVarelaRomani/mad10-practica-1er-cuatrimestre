@@ -30,7 +30,13 @@
                         <asp:BoundField DataField="Name" HtmlEncode="true" meta:resourcekey="colName" />
                         <asp:BoundField DataField="CategoryName" HtmlEncode="true" meta:resourcekey="colCategory" />
                         <asp:BoundField DataField="CreationDate" DataFormatString="{0:dd/MM/yyyy}" HtmlEncode="true" meta:resourcekey="colDate" />
-                        <asp:BoundField DataField="SellerName" HtmlEncode="true" meta:resourcekey="colSeller" />
+                        <asp:TemplateField meta:resourcekey="colSeller">
+                            <ItemTemplate>
+                                <asp:HyperLink ID="lnkSeller" runat="server"
+                                    Text='<%# HttpUtility.HtmlEncode(Convert.ToString(Eval("SellerName"))) %>'
+                                    NavigateUrl='<%# RateSellerUrl(Eval("ProductId"), Eval("Name"), Eval("SellerName"), Eval("CategoryName")) %>' />
+                            </ItemTemplate>
+                        </asp:TemplateField>
                     </Columns>
                 </asp:GridView>
             </div>

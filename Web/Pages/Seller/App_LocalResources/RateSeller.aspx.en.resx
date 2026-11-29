@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PageResource.Title" xml:space="preserve">
+    <value>Rate seller</value>
+  </data>
+  <data name="lclTitle.Text" xml:space="preserve">
+    <value>Rate a seller</value>
+  </data>
+  <data name="lclNotFound.Text" xml:space="preserve">
+    <value>The requested product could not be found.</value>
+  </data>
+  <data name="lclSuccess.Text" xml:space="preserve">
+    <value>Your seller rating has been saved successfully.</value>
+  </data>
+  <data name="lnkBack.Text" xml:space="preserve">
+    <value>Back to product search</value>
+  </data>
+  <data name="lclSellerLabel.Text" xml:space="preserve">
+    <value>Seller</value>
+  </data>
+  <data name="lclProductLabel.Text" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="lclCategoryLabel.Text" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="lclScore.Text" xml:space="preserve">
+    <value>Rating (1 to 5)</value>
+  </data>
+  <data name="ddlScoreSelect" xml:space="preserve">
+    <value>Select a rating...</value>
+  </data>
+  <data name="ddlScore1" xml:space="preserve">
+    <value>1 - Very poor</value>
+  </data>
+  <data name="ddlScore2" xml:space="preserve">
+    <value>2 - Poor</value>
+  </data>
+  <data name="ddlScore3" xml:space="preserve">
+    <value>3 - Average</value>
+  </data>
+  <data name="ddlScore4" xml:space="preserve">
+    <value>4 - Good</value>
+  </data>
+  <data name="ddlScore5" xml:space="preserve">
+    <value>5 - Excellent</value>
+  </data>
+  <data name="rfvScore.Text" xml:space="preserve">
+    <value>You must select a rating between 1 and 5.</value>
+  </data>
+  <data name="rvScore.Text" xml:space="preserve">
+    <value>The rating must be between 1 and 5.</value>
+  </data>
+  <data name="lclComment.Text" xml:space="preserve">
+    <value>Justifying comment (optional)</value>
+  </data>
+  <data name="lclCommentHint.Text" xml:space="preserve">
+    <value>You may optionally add a comment of up to 1000 characters explaining your rating.</value>
+  </data>
+  <data name="revCommentLength.Text" xml:space="preserve">
+    <value>The comment cannot exceed 1000 characters.</value>
+  </data>
+  <data name="btnRate.Text" xml:space="preserve">
+    <value>Submit rating</value>
+  </data>
+  <data name="lnkCancel.Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="errSelfRating" xml:space="preserve">
+    <value>You cannot rate yourself as a seller.</value>
+  </data>
+  <data name="errDuplicateRating" xml:space="preserve">
+    <value>You have already rated this seller for this product.</value>
+  </data>
+  <data name="errInvalidScore" xml:space="preserve">
+    <value>The rating must be between 1 and 5.</value>
+  </data>
+  <data name="errCommentLength" xml:space="preserve">
+    <value>The justifying comment cannot exceed 1000 characters.</value>
+  </data>
+</root>
+

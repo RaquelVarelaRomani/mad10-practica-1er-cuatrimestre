@@ -117,6 +117,10 @@
     <None Include="OAuth.local.config.example" />
     <Content Include="Pages\Product\FindProducts.aspx" />
     <Content Include="Pages\Product\App_LocalResources\FindProducts.aspx.resx" />
+    <Content Include="Pages\Seller\RateSeller.aspx" />
+    <Content Include="Pages\Seller\App_LocalResources\RateSeller.aspx.resx" />
+    <Content Include="Pages\Seller\App_LocalResources\RateSeller.aspx.en.resx" />
+    <Content Include="Pages\Seller\App_LocalResources\RateSeller.aspx.gl.resx" />
     <Content Include="Pages\App_LocalResources\MainPage.aspx.resx" />
     <Content Include="Pages\User\Login.aspx" />
     <Content Include="Pages\User\App_LocalResources\Login.aspx.resx" />
@@ -172,6 +176,13 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Pages\Product\FindProducts.aspx.designer.cs"><DependentUpon>FindProducts.aspx</DependentUpon></Compile>
+    <Compile Include="Pages\Seller\RateSeller.aspx.cs">
+      <DependentUpon>RateSeller.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Seller\RateSeller.aspx.designer.cs">
+      <DependentUpon>RateSeller.aspx</DependentUpon>
+    </Compile>
     <Compile Include="HTTP\Util\CookiesManager.cs" />
     <Compile Include="HTTP\View\ApplicationObjects\Countries.cs" />
     <Compile Include="HTTP\View\ApplicationObjects\Languages.cs" />
