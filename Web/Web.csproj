@@ -86,10 +86,18 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
-    <Reference Include="Google.Apis"><HintPath>..\packages\Google.Apis.1.77.0\lib\net462\Google.Apis.dll</HintPath></Reference>
-    <Reference Include="Google.Apis.Auth"><HintPath>..\packages\Google.Apis.Auth.1.77.0\lib\net462\Google.Apis.Auth.dll</HintPath></Reference>
-    <Reference Include="Google.Apis.Core"><HintPath>..\packages\Google.Apis.Core.1.77.0\lib\net462\Google.Apis.Core.dll</HintPath></Reference>
-    <Reference Include="Newtonsoft.Json"><HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath></Reference>
+    <Reference Include="Google.Apis">
+      <HintPath>..\packages\Google.Apis.1.77.0\lib\net462\Google.Apis.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Auth">
+      <HintPath>..\packages\Google.Apis.Auth.1.77.0\lib\net462\Google.Apis.Auth.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Core">
+      <HintPath>..\packages\Google.Apis.Core.1.77.0\lib\net462\Google.Apis.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Management" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -113,6 +121,7 @@
     <Content Include="Default.aspx" />
     <Content Include="App_LocalResources\Site.Master.resx" />
     <Content Include="Pages\MainPage.aspx" />
+    <Content Include="Pages\Product\ProductDetails.aspx" />
     <Content Include="Pages\User\GoogleCallback.aspx" />
     <None Include="OAuth.local.config.example" />
     <Content Include="Pages\Product\FindProducts.aspx" />
@@ -168,6 +177,13 @@
     <Compile Include="HTTP\Security\GoogleOAuthConfiguration.cs" />
     <Compile Include="HTTP\Security\GoogleLoginState.cs" />
     <Compile Include="HTTP\Security\GoogleOAuthClient.cs" />
+    <Compile Include="Pages\Product\ProductDetails.aspx.cs">
+      <DependentUpon>ProductDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Product\ProductDetails.aspx.designer.cs">
+      <DependentUpon>ProductDetails.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\User\GoogleCallback.aspx.cs">
       <DependentUpon>GoogleCallback.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -179,7 +195,9 @@
       <DependentUpon>FindProducts.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Pages\Product\FindProducts.aspx.designer.cs"><DependentUpon>FindProducts.aspx</DependentUpon></Compile>
+    <Compile Include="Pages\Product\FindProducts.aspx.designer.cs">
+      <DependentUpon>FindProducts.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Seller\RateSeller.aspx.cs">
       <DependentUpon>RateSeller.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -276,9 +294,7 @@
     <Analyzer Include="..\packages\Microsoft.DependencyValidation.Analyzers.0.11.0\analyzers\dotnet\Microsoft.DependencyValidation.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="App_LocalResources\" />
-    <Folder Include="Css\" />
-    <Folder Include="Pages\" />
+    <Content Include="Pages\Product\App_LocalResources\ProductDetails.aspx.resx" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -27,7 +27,13 @@
                 <asp:GridView ID="productList" runat="server" AutoGenerateColumns="false" GridLines="None"
                     CssClass="table table-striped align-middle" UseAccessibleHeader="true" meta:resourcekey="productList">
                     <Columns>
-                        <asp:BoundField DataField="Name" HtmlEncode="true" meta:resourcekey="colName" />
+                        <asp:TemplateField meta:resourcekey="colName">
+                            <ItemTemplate>
+                                <asp:HyperLink ID="lnkProduct" runat="server"
+                                    Text='<%# HttpUtility.HtmlEncode(Convert.ToString(Eval("Name"))) %>'
+                                    NavigateUrl='<%# ProductDetailsUrl(Eval("ProductId")) %>' />
+                            </ItemTemplate>
+                        </asp:TemplateField>
                         <asp:BoundField DataField="CategoryName" HtmlEncode="true" meta:resourcekey="colCategory" />
                         <asp:BoundField DataField="CreationDate" DataFormatString="{0:dd/MM/yyyy}" HtmlEncode="true" meta:resourcekey="colDate" />
                         <asp:TemplateField meta:resourcekey="colSeller">
@@ -35,6 +41,14 @@
                                 <asp:HyperLink ID="lnkSeller" runat="server"
                                     Text='<%# HttpUtility.HtmlEncode(Convert.ToString(Eval("SellerName"))) %>'
                                     NavigateUrl='<%# RateSellerUrl(Eval("ProductId"), Eval("Name"), Eval("SellerName"), Eval("CategoryName")) %>' />
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField meta:resourcekey="colComments">
+                            <ItemTemplate>
+                                <asp:HyperLink ID="lnkViewComments" runat="server"
+                                    NavigateUrl='<%# ProductDetailsUrl(Eval("ProductId")) + "#comments" %>'
+                                    Visible='<%# HasComments(Eval("ProductId")) %>'
+                                    meta:resourcekey="lnkViewComments" />
                             </ItemTemplate>
                         </asp:TemplateField>
                     </Columns>

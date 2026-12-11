@@ -80,5 +80,25 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
 
             return Response.ApplyAppPathModifier(url);
         }
+        protected string ProductDetailsUrl(object productId)
+        {
+            string url = "~/Pages/Product/ProductDetails.aspx?productId="
+                + HttpUtility.UrlEncode(
+                    Convert.ToString(productId, CultureInfo.InvariantCulture));
+
+            return Response.ApplyAppPathModifier(url);
+        }
+
+        protected bool HasComments(object productId)
+        {
+            IIoCManager manager =
+                (IIoCManager)Application["managerIoC"];
+
+            ICommentService commentService =
+                manager.Resolve<ICommentService>();
+
+            return commentService.GetNumberOfCommentsByProduct(
+                Convert.ToInt64(productId)) > 0;
+        }
     }
 }

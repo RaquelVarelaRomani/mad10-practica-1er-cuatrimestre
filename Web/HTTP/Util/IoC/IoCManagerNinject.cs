@@ -8,6 +8,9 @@ using System.Data.Entity;
 using Es.Udc.DotNet.PracticaMAD.Model.Cache;
 using Es.Udc.DotNet.PracticaMAD.Model.ProductDao;
 using Es.Udc.DotNet.PracticaMAD.Model.SellerRatingDao;
+using Es.Udc.DotNet.PracticaMAD.Model.CommentDao;
+using Es.Udc.DotNet.PracticaMAD.Model.CommentReportDao;
+using Es.Udc.DotNet.PracticaMAD.Model.TagDao;
 
 namespace Es.Udc.DotNet.PracticaMAD.HTTP.Util.IoC
 {
@@ -34,6 +37,11 @@ namespace Es.Udc.DotNet.PracticaMAD.HTTP.Util.IoC
             kernel.Bind<ISellerRatingDao>().To<SellerRatingDaoEntityFramework>();
             kernel.Bind<ISellerService>().To<SellerService>();
             kernel.Bind<ISearchCache>().To<SearchCache>().InSingletonScope();
+            kernel.Bind<ICommentDao>().To<CommentDaoEntityFramework>();
+            kernel.Bind<ICommentReportDao>().To<CommentReportDaoEntityFramework>();
+            kernel.Bind<ITagDao>().To<TagDaoEntityFramework>();
+            kernel.Bind<ICommentService>().To<CommentService>();
+            kernel.Bind<ITagService>().To<TagService>();
 
             /* DbContext */
             string connectionString =

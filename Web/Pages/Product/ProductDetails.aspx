@@ -1,0 +1,121 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true"
+    CodeBehind="ProductDetails.aspx.cs"
+    Inherits="Es.Udc.DotNet.PracticaMAD.Web.Pages.Product.ProductDetails"
+    Culture="es-ES" UICulture="es" UnobtrusiveValidationMode="None"
+    meta:resourcekey="PageResource" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="container py-4 py-md-5">
+
+        <h1 class="h3 fw-bold mb-4">
+            <asp:Localize ID="lclTitle" runat="server"
+                meta:resourcekey="lclTitle" />
+        </h1>
+
+        <asp:Panel ID="pnlNotFound" runat="server"
+            Visible="false" CssClass="alert alert-warning" role="alert">
+            <asp:Localize ID="lclNotFound" runat="server"
+                meta:resourcekey="lclNotFound" />
+        </asp:Panel>
+
+        <asp:Panel ID="pnlProductDetails" runat="server"
+            Visible="false" CssClass="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body p-4">
+
+                <h2 class="h4 fw-bold mb-4">
+                    <asp:Literal ID="litProductName" runat="server" Mode="Encode" />
+                </h2>
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-md-4">
+                        <span class="text-muted d-block">
+                            <asp:Localize ID="lclCategory" runat="server"
+                                meta:resourcekey="lclCategory" />
+                        </span>
+                        <span class="fw-semibold">
+                            <asp:Literal ID="litCategoryName" runat="server" Mode="Encode" />
+                        </span>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <span class="text-muted d-block">
+                            <asp:Localize ID="lclCreationDate" runat="server"
+                                meta:resourcekey="lclCreationDate" />
+                        </span>
+                        <span class="fw-semibold">
+                            <asp:Literal ID="litCreationDate" runat="server" Mode="Encode" />
+                        </span>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <span class="text-muted d-block">
+                            <asp:Localize ID="lclSeller" runat="server"
+                                meta:resourcekey="lclSeller" />
+                        </span>
+                        <span class="fw-semibold">
+                            <asp:Literal ID="litSellerName" runat="server" Mode="Encode" />
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+        </asp:Panel>
+
+        <asp:Panel ID="pnlComments" runat="server"
+            Visible="false" CssClass="mb-4">
+
+            <h2 id="comments" class="h5 fw-bold mb-3">
+                <asp:Localize ID="lclComments" runat="server"
+                    meta:resourcekey="lclComments" />
+            </h2>
+
+            <div class="table-responsive">
+                <asp:GridView ID="gvComments" runat="server"
+                    AutoGenerateColumns="false" GridLines="None"
+                    CssClass="table table-striped align-middle"
+                    UseAccessibleHeader="true"
+                    EnableViewState="false"
+                    meta:resourcekey="gvComments">
+
+                    <Columns>
+                        <asp:BoundField DataField="Date"
+                            DataFormatString="{0:dd/MM/yyyy HH:mm}"
+                            HtmlEncode="true"
+                            meta:resourcekey="colDate" />
+
+                        <asp:BoundField DataField="UserName"
+                            HtmlEncode="true"
+                            meta:resourcekey="colUser" />
+
+                        <asp:BoundField DataField="Text"
+                            HtmlEncode="true"
+                            meta:resourcekey="colComment" />
+                    </Columns>
+
+                </asp:GridView>
+            </div>
+
+            <div class="d-flex justify-content-between gap-3 mt-3">
+                <asp:HyperLink ID="lnkPrevious" runat="server"
+                    CssClass="btn btn-outline-primary"
+                    Visible="false"
+                    meta:resourcekey="lnkPrevious" />
+
+                <asp:HyperLink ID="lnkNext" runat="server"
+                    CssClass="btn btn-outline-primary ms-auto"
+                    Visible="false"
+                    meta:resourcekey="lnkNext" />
+            </div>
+
+        </asp:Panel>
+
+        <asp:HyperLink ID="lnkBack" runat="server"
+            NavigateUrl="~/Pages/Product/FindProducts.aspx"
+            CssClass="btn btn-outline-secondary"
+            meta:resourcekey="lnkBack" />
+
+    </div>
+</asp:Content>
