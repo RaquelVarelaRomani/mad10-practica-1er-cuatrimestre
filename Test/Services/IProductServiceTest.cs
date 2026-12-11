@@ -174,5 +174,19 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             Assert.AreEqual(seller.usrId, details.SellerId);
             Assert.AreEqual(seller.loginName, details.SellerName);
         }
+
+        [TestMethod]
+        public void FindProductByIdTest()
+        {
+            ProductVO result = productService.FindProductById(
+                product1.productId);
+
+            Assert.AreEqual(product1.productId, result.ProductId);
+            Assert.AreEqual(product1.productName, result.Name);
+            Assert.AreEqual(category.categoryName, result.CategoryName);
+            Assert.AreEqual(product1.creationDate, result.CreationDate);
+            Assert.AreEqual(seller.usrId, result.SellerId);
+            Assert.AreEqual(seller.loginName, result.SellerName);
+        }
     }
 }

@@ -1,6 +1,7 @@
 using Es.Udc.DotNet.ModelUtil.Transactions;
 using Es.Udc.DotNet.PracticaMAD.Model.Cache;
 using Es.Udc.DotNet.PracticaMAD.Model.ProductDao;
+using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Ninject;
 using System;
 using System.Collections.Generic;
@@ -66,6 +67,22 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
 
             return new Block<ProductVO>(
                 productDetails, existMoreItems);
+        }
+
+        /// <exception cref="InstanceNotFoundException"/>
+        [Transactional]
+        public ProductVO FindProductById(long productId)
+        {
+            Product product = ProductDao.Find(productId);
+
+            return new ProductVO(
+                product.productId,
+                product.productName,
+                product.Category.categoryName,
+                product.creationDate,
+                product.sellerId,
+                product.UserProfile.loginName
+            );
         }
     }
 }
