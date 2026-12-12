@@ -72,6 +72,14 @@
 
         </asp:Panel>
 
+        <asp:Panel ID="pnlCommentUpdated" runat="server"
+            Visible="false" CssClass="alert alert-success" role="status">
+
+            <asp:Localize ID="lclCommentUpdated" runat="server"
+                meta:resourcekey="lclCommentUpdated" />
+
+        </asp:Panel>
+
         <asp:Panel ID="pnlComments" runat="server"
             Visible="false" CssClass="mb-4">
 
@@ -110,6 +118,16 @@
                         <asp:BoundField DataField="Text"
                             HtmlEncode="true"
                             meta:resourcekey="colComment" />
+                        <asp:TemplateField meta:resourcekey="colActions">
+                            <ItemTemplate>
+
+                                <asp:HyperLink ID="lnkEditComment" runat="server"
+                                    NavigateUrl='<%# EditCommentUrl(Eval("CommentId")) %>'
+                                    Visible='<%# CanEditComment(Eval("UserId"), Eval("IsInReview")) %>'
+                                    meta:resourcekey="lnkEditComment" />
+
+                            </ItemTemplate>
+                        </asp:TemplateField>
                     </Columns>
 
                 </asp:GridView>

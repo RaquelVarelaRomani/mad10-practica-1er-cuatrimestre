@@ -132,6 +132,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
         protected global::System.Web.UI.WebControls.Localize lclCommentAdded;
 
         /// <summary>
+        /// Control pnlCommentUpdated.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlCommentUpdated;
+
+        /// <summary>
+        /// Control lclCommentUpdated.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Localize lclCommentUpdated;
+
+        /// <summary>
         /// Control pnlComments.
         /// </summary>
         /// <remarks>

@@ -121,6 +121,7 @@
     <Content Include="Default.aspx" />
     <Content Include="App_LocalResources\Site.Master.resx" />
     <Content Include="Pages\Comment\AddComment.aspx" />
+    <Content Include="Pages\Comment\EditComment.aspx" />
     <Content Include="Pages\MainPage.aspx" />
     <Content Include="Pages\Product\ProductDetails.aspx" />
     <Content Include="Pages\User\GoogleCallback.aspx" />
@@ -183,6 +184,13 @@
     </Compile>
     <Compile Include="Pages\Comment\AddComment.aspx.designer.cs">
       <DependentUpon>AddComment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Comment\EditComment.aspx.cs">
+      <DependentUpon>EditComment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Comment\EditComment.aspx.designer.cs">
+      <DependentUpon>EditComment.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Product\ProductDetails.aspx.cs">
       <DependentUpon>ProductDetails.aspx</DependentUpon>
@@ -308,6 +316,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Pages\Comment\App_LocalResources\AddComment.aspx.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Pages\Comment\App_LocalResources\EditComment.aspx.resx" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

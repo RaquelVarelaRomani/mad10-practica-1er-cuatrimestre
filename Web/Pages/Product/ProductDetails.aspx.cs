@@ -55,6 +55,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                     lnkAddComment.NavigateUrl = Response.ApplyAppPathModifier("~/Pages/Comment/AddComment.aspx?productId=" + productId.ToString(CultureInfo.InvariantCulture));
                     LoadComments(productId);
                     pnlCommentAdded.Visible = Request.QueryString["commentAdded"] == "1";
+                    pnlCommentUpdated.Visible = Request.QueryString["commentUpdated"] == "1";
                 }
                 catch (InstanceNotFoundException)
                 {
@@ -110,6 +111,27 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                 + startIndex.ToString(CultureInfo.InvariantCulture);
 
             return url;
+        }
+        protected string EditCommentUrl(object commentId)
+        {
+            string url = "~/Pages/Comment/EditComment.aspx?commentId="
+                + Convert.ToString(commentId, CultureInfo.InvariantCulture);
+
+            return Response.ApplyAppPathModifier(url);
+        }
+
+        protected bool CanEditComment(object userId, object isInReview)
+        {
+            if (!SessionManager.IsUserAuthenticated(Context))
+            {
+                return false;
+            }
+
+            UserSession userSession =
+                SessionManager.GetUserSession(Context);
+
+            return userSession.UserProfileId == Convert.ToInt64(userId)
+                && !Convert.ToBoolean(isInReview);
         }
     }
 }
