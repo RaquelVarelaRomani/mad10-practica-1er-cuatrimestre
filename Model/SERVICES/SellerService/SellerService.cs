@@ -202,6 +202,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
                 rating.comment,
                 rating.ratingDate);
         }
+
+        [Transactional]
+        public List<string> FindAllSellers()
+        {
+            return ProductDao.FindAllSellerNames();
+        }
     }
 }
 

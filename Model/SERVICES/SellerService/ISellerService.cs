@@ -5,6 +5,7 @@ using Es.Udc.DotNet.PracticaMAD.Model.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model.ProductDao;
 using Es.Udc.DotNet.PracticaMAD.Model.SellerRatingDao;
 using Es.Udc.DotNet.PracticaMAD.Model.UserProfileDao;
+using System.Collections.Generic;
 using Ninject;
 
 namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
@@ -94,6 +95,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
         /// <exception cref="InstanceNotFoundException"/>
         [Transactional]
         SellerRatingVO FindSellerRatingById(long ratingId);
+
+        /// <summary>
+        /// Obtiene los seudónimos de todos los vendedores del catálogo.
+        /// </summary>
+        [Transactional]
+        List<string> FindAllSellers();
     }
 }
 

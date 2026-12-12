@@ -18,11 +18,54 @@
                     <asp:TextBox ID="txtSellerLogin" runat="server" CssClass="form-control catalog-keyword" MaxLength="30" />
                     <asp:Button ID="btnSearch" runat="server" CssClass="btn btn-primary" ValidationGroup="SellerSearch"
                         OnClick="BtnSearchClick" meta:resourcekey="btnSearch" />
+                    <asp:HyperLink ID="lnkClearSellerSearch" runat="server" NavigateUrl="~/Pages/Seller/SellerRatings.aspx"
+                        CssClass="btn btn-outline-secondary" meta:resourcekey="lnkClearSellerSearch" />
                 </div>
                 <asp:RequiredFieldValidator ID="rfvSellerLogin" runat="server"
                     ControlToValidate="txtSellerLogin" ValidationGroup="SellerSearch"
                     CssClass="text-danger small d-block mt-2" Display="Dynamic" meta:resourcekey="rfvSellerLogin" />
             </div>
+        </asp:Panel>
+        
+        <asp:Panel ID="pnlSellers" runat="server" Visible="false">
+
+            <h2 class="h5 fw-bold mb-3">
+                <asp:Localize ID="lclSellersTitle" runat="server"
+                    meta:resourcekey="lclSellersTitle" />
+            </h2>
+
+            <div class="table-responsive">
+
+                <asp:GridView ID="gvSellers" runat="server"
+                    AutoGenerateColumns="false"
+                    GridLines="None"
+                    CssClass="table table-striped align-middle"
+                    UseAccessibleHeader="true"
+                    EnableViewState="false"
+                    meta:resourcekey="gvSellers">
+
+                    <Columns>
+
+                        <asp:BoundField DataField="!"
+                            HtmlEncode="true"
+                            meta:resourcekey="colSellerName" />
+
+                        <asp:TemplateField meta:resourcekey="colSellerActions">
+                            <ItemTemplate>
+
+                                <asp:HyperLink ID="lnkSellerOpinion" runat="server"
+                                    NavigateUrl='<%# SellerOpinionUrl(Container.DataItem) %>'
+                                    meta:resourcekey="lnkSellerOpinion" />
+
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                    </Columns>
+
+                </asp:GridView>
+
+            </div>
+
         </asp:Panel>
 
         <asp:Panel ID="pnlNotFound" runat="server" Visible="false" CssClass="alert alert-warning" role="alert">

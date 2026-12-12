@@ -47,6 +47,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.ProductDao
 
             return result;
         }
+
+        public List<string> FindAllSellerNames()
+        {
+            return Context.Set<Product>()
+                .Select(p => p.UserProfile.loginName)
+                .Distinct()
+                .OrderBy(name => name)
+                .ToList();
+        }
     }
 }
 
