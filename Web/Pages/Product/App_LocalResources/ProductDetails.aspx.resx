@@ -126,6 +126,9 @@
   <data name="colDate.HeaderText" xml:space="preserve">
     <value>Fecha</value>
   </data>
+  <data name="colStatus.HeaderText" xml:space="preserve">
+    <value>Estado</value>
+  </data>
   <data name="colUser.HeaderText" xml:space="preserve">
     <value>Usuario</value>
   </data>
@@ -135,6 +138,9 @@
   <data name="gvComments.EmptyDataText" xml:space="preserve">
     <value>Este producto todavía no tiene comentarios</value>
   </data>
+  <data name="lblInReview.Text" xml:space="preserve">
+    <value>En revisión</value>
+  </data>
   <data name="lclCategory.Text" xml:space="preserve">
     <value>Categoría</value>
   </data>
@@ -143,6 +149,9 @@
   </data>
   <data name="lclCommentDeleted.Text" xml:space="preserve">
     <value>El comentario se ha eliminado correctamente</value>
+  </data>
+  <data name="lclCommentReported.Text" xml:space="preserve">
+    <value>El comentario se ha reportado correctamente</value>
   </data>
   <data name="lclComments.Text" xml:space="preserve">
     <value>Comentarios del producto</value>
@@ -182,6 +191,9 @@
   </data>
   <data name="lnkPrevious.Text" xml:space="preserve">
     <value>Anterior</value>
+  </data>
+  <data name="lnkReportComment.Text" xml:space="preserve">
+    <value>Reportar</value>
   </data>
   <data name="PageResource.Title" xml:space="preserve">
     <value>Detalles del producto</value>

@@ -66,6 +66,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                     pnlCommentAdded.Visible = Request.QueryString["commentAdded"] == "1";
                     pnlCommentUpdated.Visible = Request.QueryString["commentUpdated"] == "1";
                     pnlCommentDeleted.Visible = Request.QueryString["commentDeleted"] == "1";
+                    pnlCommentReported.Visible = Request.QueryString["commentReported"] == "1";
                 }
                 catch (InstanceNotFoundException)
                 {
@@ -132,17 +133,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
 
         protected bool CanEditComment(object userId, object isInReview)
         {
-            if (!SessionManager.IsUserAuthenticated(Context))
-            {
-                return false;
-            }
-
-            UserSession userSession =
-                SessionManager.GetUserSession(Context);
-
-            return userSession.UserProfileId == Convert.ToInt64(userId)
+            return CanDeleteComment(userId)
                 && !Convert.ToBoolean(isInReview);
         }
+
         protected bool CanDeleteComment(object userId)
         {
             if (!SessionManager.IsUserAuthenticated(Context))
@@ -220,6 +214,14 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                 pnlDeleteError.Visible = true;
                 LoadComments(productId);
             }
+        }
+
+        protected string ReportCommentUrl(object commentId)
+        {
+            string url = "~/Pages/Comment/ReportComment.aspx?commentId="
+                + Convert.ToString(commentId, CultureInfo.InvariantCulture);
+
+            return Response.ApplyAppPathModifier(url);
         }
     }
 }

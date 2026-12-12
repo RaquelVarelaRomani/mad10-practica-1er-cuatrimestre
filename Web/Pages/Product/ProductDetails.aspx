@@ -88,6 +88,14 @@
 
         </asp:Panel>
 
+        <asp:Panel ID="pnlCommentReported" runat="server"
+            Visible="false" CssClass="alert alert-success" role="status">
+
+            <asp:Localize ID="lclCommentReported" runat="server"
+                meta:resourcekey="lclCommentReported" />
+
+        </asp:Panel>
+
         <asp:Panel ID="pnlDeleteError" runat="server"
             Visible="false" CssClass="alert alert-danger" role="alert">
 
@@ -135,6 +143,16 @@
                         <asp:BoundField DataField="Text"
                             HtmlEncode="true"
                             meta:resourcekey="colComment" />
+                        <asp:TemplateField meta:resourcekey="colStatus">
+                            <ItemTemplate>
+
+                                <asp:Label ID="lblInReview" runat="server"
+                                    CssClass="badge bg-warning text-dark"
+                                    Visible='<%# Convert.ToBoolean(Eval("IsInReview")) %>'
+                                    meta:resourcekey="lblInReview" />
+
+                            </ItemTemplate>
+                        </asp:TemplateField>
                         <asp:TemplateField meta:resourcekey="colActions">
                             <ItemTemplate>
 
@@ -153,6 +171,10 @@
                                         CausesValidation="false"
                                         OnClientClick="<%$ Resources: confirmDeleteComment %>"
                                         meta:resourcekey="lnkDeleteComment" />
+                                   <asp:HyperLink ID="lnkReportComment" runat="server"
+                                        NavigateUrl='<%# ReportCommentUrl(Eval("CommentId")) %>'
+                                        Visible='<%# !CanDeleteComment(Eval("UserId")) %>'
+                                        meta:resourcekey="lnkReportComment" />
 
                                 </div>
 
