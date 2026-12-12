@@ -47,10 +47,20 @@
                         </asp:TemplateField>
                         <asp:TemplateField meta:resourcekey="colComments">
                             <ItemTemplate>
-                                <asp:HyperLink ID="lnkViewComments" runat="server"
-                                    NavigateUrl='<%# ProductDetailsUrl(Eval("ProductId")) + "#comments" %>'
-                                    Visible='<%# HasComments(Eval("ProductId")) %>'
-                                    meta:resourcekey="lnkViewComments" />
+
+                                <div class="d-flex flex-wrap gap-3">
+
+                                    <asp:HyperLink ID="lnkAddComment" runat="server"
+                                        NavigateUrl='<%# AddCommentUrl(Eval("ProductId")) %>'
+                                        meta:resourcekey="lnkAddComment" />
+
+                                    <asp:HyperLink ID="lnkViewComments" runat="server"
+                                        NavigateUrl='<%# ProductDetailsUrl(Eval("ProductId")) + "#comments" %>'
+                                        Visible='<%# HasComments(Eval("ProductId")) %>'
+                                        meta:resourcekey="lnkViewComments" />
+
+                                </div>
+
                             </ItemTemplate>
                         </asp:TemplateField>
                     </Columns>

@@ -64,13 +64,30 @@
 
         </asp:Panel>
 
+        <asp:Panel ID="pnlCommentAdded" runat="server"
+            Visible="false" CssClass="alert alert-success" role="status">
+
+            <asp:Localize ID="lclCommentAdded" runat="server"
+                meta:resourcekey="lclCommentAdded" />
+
+        </asp:Panel>
+
         <asp:Panel ID="pnlComments" runat="server"
             Visible="false" CssClass="mb-4">
 
-            <h2 id="comments" class="h5 fw-bold mb-3">
-                <asp:Localize ID="lclComments" runat="server"
-                    meta:resourcekey="lclComments" />
-            </h2>
+            <div id="comments"
+                class="d-flex justify-content-between align-items-center mb-3">
+
+                <h2 class="h5 fw-bold mb-0">
+                    <asp:Localize ID="lclComments" runat="server"
+                        meta:resourcekey="lclComments" />
+                </h2>
+
+                <asp:HyperLink ID="lnkAddComment" runat="server"
+                    CssClass="btn btn-primary"
+                    meta:resourcekey="lnkAddComment" />
+
+            </div>
 
             <div class="table-responsive">
                 <asp:GridView ID="gvComments" runat="server"

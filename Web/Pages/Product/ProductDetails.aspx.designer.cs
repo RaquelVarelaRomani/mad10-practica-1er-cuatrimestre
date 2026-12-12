@@ -114,6 +114,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
         protected global::System.Web.UI.WebControls.Literal litSellerName;
 
         /// <summary>
+        /// Control pnlCommentAdded.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlCommentAdded;
+
+        /// <summary>
+        /// Control lclCommentAdded.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Localize lclCommentAdded;
+
+        /// <summary>
         /// Control pnlComments.
         /// </summary>
         /// <remarks>
@@ -130,6 +148,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Localize lclComments;
+
+        /// <summary>
+        /// Control lnkAddComment.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkAddComment;
 
         /// <summary>
         /// Control gvComments.

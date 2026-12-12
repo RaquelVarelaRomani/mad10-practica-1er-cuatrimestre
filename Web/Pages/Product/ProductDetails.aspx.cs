@@ -52,7 +52,9 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                     litSellerName.Text = product.SellerName;
 
                     pnlProductDetails.Visible = true;
+                    lnkAddComment.NavigateUrl = Response.ApplyAppPathModifier("~/Pages/Comment/AddComment.aspx?productId=" + productId.ToString(CultureInfo.InvariantCulture));
                     LoadComments(productId);
+                    pnlCommentAdded.Visible = Request.QueryString["commentAdded"] == "1";
                 }
                 catch (InstanceNotFoundException)
                 {

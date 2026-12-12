@@ -107,5 +107,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
             return commentService.GetNumberOfCommentsByProduct(
                 Convert.ToInt64(productId)) > 0;
         }
+        protected string AddCommentUrl(object productId)
+        {
+            string url = "~/Pages/Comment/AddComment.aspx?productId="
+                + HttpUtility.UrlEncode(
+                    Convert.ToString(productId, CultureInfo.InvariantCulture));
+
+            return Response.ApplyAppPathModifier(url);
+        }
     }
 }

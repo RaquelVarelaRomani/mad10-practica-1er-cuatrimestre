@@ -120,6 +120,7 @@
     <Content Include="Css\styles.css" />
     <Content Include="Default.aspx" />
     <Content Include="App_LocalResources\Site.Master.resx" />
+    <Content Include="Pages\Comment\AddComment.aspx" />
     <Content Include="Pages\MainPage.aspx" />
     <Content Include="Pages\Product\ProductDetails.aspx" />
     <Content Include="Pages\User\GoogleCallback.aspx" />
@@ -176,6 +177,13 @@
     <Compile Include="HTTP\Security\GoogleOAuthConfiguration.cs" />
     <Compile Include="HTTP\Security\GoogleLoginState.cs" />
     <Compile Include="HTTP\Security\GoogleOAuthClient.cs" />
+    <Compile Include="Pages\Comment\AddComment.aspx.cs">
+      <DependentUpon>AddComment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Comment\AddComment.aspx.designer.cs">
+      <DependentUpon>AddComment.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Product\ProductDetails.aspx.cs">
       <DependentUpon>ProductDetails.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -297,6 +305,9 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Pages\App_LocalResources\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Pages\Comment\App_LocalResources\AddComment.aspx.resx" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

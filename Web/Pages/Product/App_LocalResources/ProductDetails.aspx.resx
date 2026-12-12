@@ -132,6 +132,9 @@
   <data name="lclCategory.Text" xml:space="preserve">
     <value>Categoría</value>
   </data>
+  <data name="lclCommentAdded.Text" xml:space="preserve">
+    <value>El comentario se ha publicado correctamente</value>
+  </data>
   <data name="lclComments.Text" xml:space="preserve">
     <value>Comentarios del producto</value>
   </data>
@@ -146,6 +149,9 @@
   </data>
   <data name="lclTitle.Text" xml:space="preserve">
     <value>Detalles del producto</value>
+  </data>
+  <data name="lnkAddComment.Text" xml:space="preserve">
+    <value>Añadir comentario</value>
   </data>
   <data name="lnkBack.Text" xml:space="preserve">
     <value>Volver a la búsqueda</value>

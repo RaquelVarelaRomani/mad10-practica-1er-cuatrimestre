@@ -162,4 +162,7 @@
   <data name="lnkClearSearch.Text" xml:space="preserve">
     <value>Limpiar búsqueda</value>
   </data>
+  <data name="lnkAddComment.Text" xml:space="preserve">
+    <value>Añadir comentario</value>
+  </data>
 </root>
