@@ -86,10 +86,18 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
-    <Reference Include="Google.Apis"><HintPath>..\packages\Google.Apis.1.77.0\lib\net462\Google.Apis.dll</HintPath></Reference>
-    <Reference Include="Google.Apis.Auth"><HintPath>..\packages\Google.Apis.Auth.1.77.0\lib\net462\Google.Apis.Auth.dll</HintPath></Reference>
-    <Reference Include="Google.Apis.Core"><HintPath>..\packages\Google.Apis.Core.1.77.0\lib\net462\Google.Apis.Core.dll</HintPath></Reference>
-    <Reference Include="Newtonsoft.Json"><HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath></Reference>
+    <Reference Include="Google.Apis">
+      <HintPath>..\packages\Google.Apis.1.77.0\lib\net462\Google.Apis.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Auth">
+      <HintPath>..\packages\Google.Apis.Auth.1.77.0\lib\net462\Google.Apis.Auth.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Core">
+      <HintPath>..\packages\Google.Apis.Core.1.77.0\lib\net462\Google.Apis.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Management" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -112,7 +120,11 @@
     <Content Include="Css\styles.css" />
     <Content Include="Default.aspx" />
     <Content Include="App_LocalResources\Site.Master.resx" />
+    <Content Include="Pages\Comment\AddComment.aspx" />
+    <Content Include="Pages\Comment\EditComment.aspx" />
+    <Content Include="Pages\Comment\ReportComment.aspx" />
     <Content Include="Pages\MainPage.aspx" />
+    <Content Include="Pages\Product\ProductDetails.aspx" />
     <Content Include="Pages\User\GoogleCallback.aspx" />
     <None Include="OAuth.local.config.example" />
     <Content Include="Pages\Product\FindProducts.aspx" />
@@ -125,7 +137,6 @@
     <Content Include="Pages\Seller\App_LocalResources\SellerRatings.aspx.resx" />
     <Content Include="Pages\Seller\App_LocalResources\SellerRatings.aspx.en.resx" />
     <Content Include="Pages\Seller\App_LocalResources\SellerRatings.aspx.gl.resx" />
-    <Content Include="Pages\App_LocalResources\MainPage.aspx.resx" />
     <Content Include="Pages\User\Login.aspx" />
     <Content Include="Pages\User\App_LocalResources\Login.aspx.resx" />
     <Content Include="Pages\User\Register.aspx" />
@@ -168,6 +179,34 @@
     <Compile Include="HTTP\Security\GoogleOAuthConfiguration.cs" />
     <Compile Include="HTTP\Security\GoogleLoginState.cs" />
     <Compile Include="HTTP\Security\GoogleOAuthClient.cs" />
+    <Compile Include="Pages\Comment\AddComment.aspx.cs">
+      <DependentUpon>AddComment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Comment\AddComment.aspx.designer.cs">
+      <DependentUpon>AddComment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Comment\EditComment.aspx.cs">
+      <DependentUpon>EditComment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Comment\EditComment.aspx.designer.cs">
+      <DependentUpon>EditComment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Comment\ReportComment.aspx.cs">
+      <DependentUpon>ReportComment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Comment\ReportComment.aspx.designer.cs">
+      <DependentUpon>ReportComment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Product\ProductDetails.aspx.cs">
+      <DependentUpon>ProductDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Product\ProductDetails.aspx.designer.cs">
+      <DependentUpon>ProductDetails.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\User\GoogleCallback.aspx.cs">
       <DependentUpon>GoogleCallback.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -179,7 +218,9 @@
       <DependentUpon>FindProducts.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Pages\Product\FindProducts.aspx.designer.cs"><DependentUpon>FindProducts.aspx</DependentUpon></Compile>
+    <Compile Include="Pages\Product\FindProducts.aspx.designer.cs">
+      <DependentUpon>FindProducts.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Seller\RateSeller.aspx.cs">
       <DependentUpon>RateSeller.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -276,9 +317,21 @@
     <Analyzer Include="..\packages\Microsoft.DependencyValidation.Analyzers.0.11.0\analyzers\dotnet\Microsoft.DependencyValidation.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="App_LocalResources\" />
-    <Folder Include="Css\" />
-    <Folder Include="Pages\" />
+    <Content Include="Pages\Product\App_LocalResources\ProductDetails.aspx.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Pages\App_LocalResources\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Pages\Comment\App_LocalResources\AddComment.aspx.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Pages\Comment\App_LocalResources\EditComment.aspx.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Pages\Comment\App_LocalResources\ReportComment.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

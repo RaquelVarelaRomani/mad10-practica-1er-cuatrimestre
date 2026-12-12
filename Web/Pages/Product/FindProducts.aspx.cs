@@ -29,22 +29,29 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack && Request.QueryString["keywords"] != null)
+            if (!IsPostBack)
             {
                 txtKeyword.Text = Keyword;
-                Page.Validate("Search");
-                if (!Page.IsValid)
-                    return;
+
+                if (!String.IsNullOrEmpty(Keyword))
+                {
+                    Page.Validate("Search");
+                    if (!Page.IsValid)
+                        return;
+                }
 
                 IIoCManager manager = (IIoCManager)Application["managerIoC"];
+
                 Block<ProductVO> products = manager.Resolve<IProductService>()
                     .FindProductByName(Keyword, StartIndex, PageSize);
+
                 productList.DataSource = products.Items;
                 productList.DataBind();
                 pnlResults.Visible = true;
 
                 lnkPrevious.Visible = StartIndex > 0;
                 lnkPrevious.NavigateUrl = SearchUrl(Math.Max(0, StartIndex - PageSize));
+
                 lnkNext.Visible = products.ExistsMoreItems;
                 lnkNext.NavigateUrl = SearchUrl(StartIndex + PageSize);
             }
@@ -77,6 +84,34 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                 + "&productId=" + HttpUtility.UrlEncode(Convert.ToString(productId, CultureInfo.InvariantCulture))
                 + "&productName=" + HttpUtility.UrlEncode(Convert.ToString(productName))
                 + "&categoryName=" + HttpUtility.UrlEncode(Convert.ToString(categoryName));
+
+            return Response.ApplyAppPathModifier(url);
+        }
+        protected string ProductDetailsUrl(object productId)
+        {
+            string url = "~/Pages/Product/ProductDetails.aspx?productId="
+                + HttpUtility.UrlEncode(
+                    Convert.ToString(productId, CultureInfo.InvariantCulture));
+
+            return Response.ApplyAppPathModifier(url);
+        }
+
+        protected bool HasComments(object productId)
+        {
+            IIoCManager manager =
+                (IIoCManager)Application["managerIoC"];
+
+            ICommentService commentService =
+                manager.Resolve<ICommentService>();
+
+            return commentService.GetNumberOfCommentsByProduct(
+                Convert.ToInt64(productId)) > 0;
+        }
+        protected string AddCommentUrl(object productId)
+        {
+            string url = "~/Pages/Comment/AddComment.aspx?productId="
+                + HttpUtility.UrlEncode(
+                    Convert.ToString(productId, CultureInfo.InvariantCulture));
 
             return Response.ApplyAppPathModifier(url);
         }

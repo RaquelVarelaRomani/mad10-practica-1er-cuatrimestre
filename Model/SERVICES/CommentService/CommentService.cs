@@ -121,6 +121,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
         {
             Comment comment = commentDao.Find(commentId);
             userProfileDao.Find(userId);
+            if (comment.userId == userId) throw new InvalidOperationException("Cannot report your own comment.");
             string validReason = ValidateReportReason(reason);
 
             if (commentReportDao.ExistsByCommentAndUser(commentId, userId))

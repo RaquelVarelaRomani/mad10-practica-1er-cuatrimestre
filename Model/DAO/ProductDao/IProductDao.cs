@@ -31,6 +31,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.ProductDao
         /// <param name="count">Cantidad maxima de productos a recuperar.</param>
         /// <returns>Lista de productos del vendedor.</returns>
         List<Product> FindBySellerId(long sellerId, int startIndex, int count);
+
+        /// <summary>
+        /// Obtiene los seudónimos de los vendedores con productos en el catálogo.
+        /// </summary>
+        List<string> FindAllSellerNames();
     }
 }
 

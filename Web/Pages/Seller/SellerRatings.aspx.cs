@@ -38,11 +38,24 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Seller
             pnlNotFound.Visible = false;
             pnlSummary.Visible = false;
             pnlRatings.Visible = false;
+            pnlSellers.Visible = false;
 
-            if (!IsPostBack && !String.IsNullOrEmpty(SellerLoginName))
+            if (!IsPostBack)
             {
                 txtSellerLogin.Text = SellerLoginName;
-                LoadSellerOpinion(SellerLoginName);
+
+                if (String.IsNullOrEmpty(SellerLoginName))
+                {
+                    LoadSellers();
+                }
+                else
+                {
+                    LoadSellerOpinion(SellerLoginName);
+                }
+            }
+            else if (String.IsNullOrEmpty(SellerLoginName))
+            {
+                LoadSellers();
             }
         }
 
@@ -191,6 +204,28 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Seller
         {
             object resource = GetLocalResourceObject(resourceKey);
             return resource != null ? resource.ToString() : resourceKey;
+        }
+
+        private void LoadSellers()
+        {
+            IIoCManager manager =
+                (IIoCManager)Application["managerIoC"];
+
+            ISellerService sellerService =
+                manager.Resolve<ISellerService>();
+
+            gvSellers.DataSource = sellerService.FindAllSellers();
+            gvSellers.DataBind();
+
+            pnlSellers.Visible = true;
+        }
+
+        protected string SellerOpinionUrl(object sellerName)
+        {
+            string url = "~/Pages/Seller/SellerRatings.aspx?seller="
+                + HttpUtility.UrlEncode(Convert.ToString(sellerName));
+
+            return Response.ApplyAppPathModifier(url);
         }
     }
 }

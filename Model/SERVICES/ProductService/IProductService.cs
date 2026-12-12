@@ -1,4 +1,5 @@
 using System;
+using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.ModelUtil.Transactions;
 using Es.Udc.DotNet.PracticaMAD.Model.Cache;
 
@@ -32,5 +33,14 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
         [SearchCache]
         [Transactional]
         Block<ProductVO> FindProducts(string keyword, long? categoryId, int startIndex, int count);
+
+        /// <summary>
+        /// Obtiene un producto a partir de su identificador.
+        /// </summary>
+        /// <param name="productId">Identificador del producto.</param>
+        /// <returns>Información del producto.</returns>
+        /// <exception cref="InstanceNotFoundException"/>
+        [Transactional]
+        ProductVO FindProductById(long productId);
     }
 }

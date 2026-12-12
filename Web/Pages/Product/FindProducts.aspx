@@ -13,6 +13,8 @@
                     <asp:TextBox ID="txtKeyword" runat="server" CssClass="form-control catalog-keyword" MaxLength="150" />
                     <asp:Button ID="btnSearch" runat="server" CssClass="btn btn-primary" ValidationGroup="Search"
                         OnClick="BtnSearchClick" meta:resourcekey="btnSearch" />
+                    <asp:HyperLink ID="lnkClearSearch" runat="server" NavigateUrl="~/Pages/Product/FindProducts.aspx"
+                        CssClass="btn btn-outline-secondary" meta:resourcekey="lnkClearSearch" />
                 </div>
                 <p class="form-text mb-0"><asp:Localize ID="lclHint" runat="server" meta:resourcekey="lclHint" /></p>
                 <asp:RequiredFieldValidator ID="rfvKeyword" runat="server" ControlToValidate="txtKeyword"
@@ -27,7 +29,13 @@
                 <asp:GridView ID="productList" runat="server" AutoGenerateColumns="false" GridLines="None"
                     CssClass="table table-striped align-middle" UseAccessibleHeader="true" meta:resourcekey="productList">
                     <Columns>
-                        <asp:BoundField DataField="Name" HtmlEncode="true" meta:resourcekey="colName" />
+                        <asp:TemplateField meta:resourcekey="colName">
+                            <ItemTemplate>
+                                <asp:HyperLink ID="lnkProduct" runat="server"
+                                    Text='<%# HttpUtility.HtmlEncode(Convert.ToString(Eval("Name"))) %>'
+                                    NavigateUrl='<%# ProductDetailsUrl(Eval("ProductId")) %>' />
+                            </ItemTemplate>
+                        </asp:TemplateField>
                         <asp:BoundField DataField="CategoryName" HtmlEncode="true" meta:resourcekey="colCategory" />
                         <asp:BoundField DataField="CreationDate" DataFormatString="{0:dd/MM/yyyy}" HtmlEncode="true" meta:resourcekey="colDate" />
                         <asp:TemplateField meta:resourcekey="colSeller">
@@ -35,6 +43,24 @@
                                 <asp:HyperLink ID="lnkSeller" runat="server"
                                     Text='<%# HttpUtility.HtmlEncode(Convert.ToString(Eval("SellerName"))) %>'
                                     NavigateUrl='<%# RateSellerUrl(Eval("ProductId"), Eval("Name"), Eval("SellerName"), Eval("CategoryName")) %>' />
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField meta:resourcekey="colComments">
+                            <ItemTemplate>
+
+                                <div class="d-flex flex-wrap gap-3">
+
+                                    <asp:HyperLink ID="lnkAddComment" runat="server"
+                                        NavigateUrl='<%# AddCommentUrl(Eval("ProductId")) %>'
+                                        meta:resourcekey="lnkAddComment" />
+
+                                    <asp:HyperLink ID="lnkViewComments" runat="server"
+                                        NavigateUrl='<%# ProductDetailsUrl(Eval("ProductId")) + "#comments" %>'
+                                        Visible='<%# HasComments(Eval("ProductId")) %>'
+                                        meta:resourcekey="lnkViewComments" />
+
+                                </div>
+
                             </ItemTemplate>
                         </asp:TemplateField>
                     </Columns>
