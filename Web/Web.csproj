@@ -134,7 +134,6 @@
     <Content Include="Pages\Seller\App_LocalResources\SellerRatings.aspx.resx" />
     <Content Include="Pages\Seller\App_LocalResources\SellerRatings.aspx.en.resx" />
     <Content Include="Pages\Seller\App_LocalResources\SellerRatings.aspx.gl.resx" />
-    <Content Include="Pages\App_LocalResources\MainPage.aspx.resx" />
     <Content Include="Pages\User\Login.aspx" />
     <Content Include="Pages\User\App_LocalResources\Login.aspx.resx" />
     <Content Include="Pages\User\Register.aspx" />
@@ -295,6 +294,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Pages\Product\App_LocalResources\ProductDetails.aspx.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Pages\App_LocalResources\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

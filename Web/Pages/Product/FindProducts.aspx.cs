@@ -29,22 +29,29 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack && Request.QueryString["keywords"] != null)
+            if (!IsPostBack)
             {
                 txtKeyword.Text = Keyword;
-                Page.Validate("Search");
-                if (!Page.IsValid)
-                    return;
+
+                if (!String.IsNullOrEmpty(Keyword))
+                {
+                    Page.Validate("Search");
+                    if (!Page.IsValid)
+                        return;
+                }
 
                 IIoCManager manager = (IIoCManager)Application["managerIoC"];
+
                 Block<ProductVO> products = manager.Resolve<IProductService>()
                     .FindProductByName(Keyword, StartIndex, PageSize);
+
                 productList.DataSource = products.Items;
                 productList.DataBind();
                 pnlResults.Visible = true;
 
                 lnkPrevious.Visible = StartIndex > 0;
                 lnkPrevious.NavigateUrl = SearchUrl(Math.Max(0, StartIndex - PageSize));
+
                 lnkNext.Visible = products.ExistsMoreItems;
                 lnkNext.NavigateUrl = SearchUrl(StartIndex + PageSize);
             }

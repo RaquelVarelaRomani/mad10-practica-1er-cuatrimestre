@@ -117,12 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="PageResource.Title" xml:space="preserve">
-    <value>Buscar productos</value>
-  </data>
-  <data name="lclTitle.Text" xml:space="preserve">
-    <value>Buscar productos</value>
-  </data>
   <data name="lclKeyword.Text" xml:space="preserve">
     <value>Palabra clave</value>
   </data>
@@ -131,9 +125,6 @@
   </data>
   <data name="lclHint.Text" xml:space="preserve">
     <value>Introduce una única palabra contenida en el nombre del producto.</value>
-  </data>
-  <data name="productList.EmptyDataText" xml:space="preserve">
-    <value>No se han encontrado productos para esa palabra clave.</value>
   </data>
   <data name="colName.HeaderText" xml:space="preserve">
     <value>Nombre</value>
@@ -158,5 +149,17 @@
   </data>
   <data name="lnkViewComments.Text" xml:space="preserve">
     <value>Ver comentarios</value>
+  </data>
+  <data name="PageResource.Title" xml:space="preserve">
+    <value>Catálogo de productos</value>
+  </data>
+  <data name="lclTitle.Text" xml:space="preserve">
+    <value>Catálogo de productos</value>
+  </data>
+  <data name="productList.EmptyDataText" xml:space="preserve">
+    <value>No se han encontrado productos</value>
+  </data>
+  <data name="lnkClearSearch.Text" xml:space="preserve">
+    <value>Limpiar búsqueda</value>
   </data>
 </root>

@@ -13,6 +13,8 @@
                     <asp:TextBox ID="txtKeyword" runat="server" CssClass="form-control catalog-keyword" MaxLength="150" />
                     <asp:Button ID="btnSearch" runat="server" CssClass="btn btn-primary" ValidationGroup="Search"
                         OnClick="BtnSearchClick" meta:resourcekey="btnSearch" />
+                    <asp:HyperLink ID="lnkClearSearch" runat="server" NavigateUrl="~/Pages/Product/FindProducts.aspx"
+                        CssClass="btn btn-outline-secondary" meta:resourcekey="lnkClearSearch" />
                 </div>
                 <p class="form-text mb-0"><asp:Localize ID="lclHint" runat="server" meta:resourcekey="lclHint" /></p>
                 <asp:RequiredFieldValidator ID="rfvKeyword" runat="server" ControlToValidate="txtKeyword"
