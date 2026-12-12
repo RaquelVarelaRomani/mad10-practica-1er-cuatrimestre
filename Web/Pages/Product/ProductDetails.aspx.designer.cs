@@ -150,6 +150,42 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
         protected global::System.Web.UI.WebControls.Localize lclCommentUpdated;
 
         /// <summary>
+        /// Control pnlCommentDeleted.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlCommentDeleted;
+
+        /// <summary>
+        /// Control lclCommentDeleted.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Localize lclCommentDeleted;
+
+        /// <summary>
+        /// Control pnlDeleteError.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlDeleteError;
+
+        /// <summary>
+        /// Control lclDeleteError.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Localize lclDeleteError;
+
+        /// <summary>
         /// Control pnlComments.
         /// </summary>
         /// <remarks>

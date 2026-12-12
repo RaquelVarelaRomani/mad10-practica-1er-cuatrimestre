@@ -2,6 +2,9 @@
 using Es.Udc.DotNet.ModelUtil.IoC;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
 using Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session;
+using Es.Udc.DotNet.PracticaMAD.Model.Exceptions;
+using System.Web.UI.WebControls;
+using System.Web.Security;
 using System;
 using System.Globalization;
 
@@ -21,9 +24,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                     ? value - value % PageSize : 0;
             }
         }
+        protected void Page_Init(object sender, EventArgs e)
+        {
+            ViewStateUserKey = Session.SessionID;
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            pnlDeleteError.Visible = false;
+
             if (!IsPostBack)
             {
                 long productId;
@@ -56,6 +65,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                     LoadComments(productId);
                     pnlCommentAdded.Visible = Request.QueryString["commentAdded"] == "1";
                     pnlCommentUpdated.Visible = Request.QueryString["commentUpdated"] == "1";
+                    pnlCommentDeleted.Visible = Request.QueryString["commentDeleted"] == "1";
                 }
                 catch (InstanceNotFoundException)
                 {
@@ -132,6 +142,84 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
 
             return userSession.UserProfileId == Convert.ToInt64(userId)
                 && !Convert.ToBoolean(isInReview);
+        }
+        protected bool CanDeleteComment(object userId)
+        {
+            if (!SessionManager.IsUserAuthenticated(Context))
+            {
+                return false;
+            }
+
+            UserSession userSession =
+                SessionManager.GetUserSession(Context);
+
+            return userSession.UserProfileId == Convert.ToInt64(userId);
+        }
+        protected void GvCommentsRowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            if (e.CommandName != "DeleteComment")
+            {
+                return;
+            }
+
+            if (!SessionManager.IsUserAuthenticated(Context))
+            {
+                FormsAuthentication.RedirectToLoginPage();
+                Context.ApplicationInstance.CompleteRequest();
+                return;
+            }
+
+            long commentId;
+            long productId;
+
+            if (!Int64.TryParse(Convert.ToString(e.CommandArgument),
+                NumberStyles.Integer, CultureInfo.InvariantCulture,
+                out commentId) || commentId <= 0 ||
+                !TryGetProductId(out productId))
+            {
+                return;
+            }
+
+            UserSession userSession =
+                SessionManager.GetUserSession(Context);
+
+            try
+            {
+                IIoCManager manager =
+                    (IIoCManager)Application["managerIoC"];
+
+                ICommentService commentService =
+                    manager.Resolve<ICommentService>();
+
+                CommentVO comment =
+                    commentService.FindCommentById(commentId);
+
+                if (comment.ProductId != productId)
+                {
+                    pnlDeleteError.Visible = true;
+                    return;
+                }
+
+                commentService.DeleteComment(
+                    commentId, userSession.UserProfileId);
+
+                string url = BuildCommentsUrl(productId, 0)
+                    + "&commentDeleted=1#comments";
+
+                Response.Redirect(
+                    Response.ApplyAppPathModifier(url), false);
+
+                Context.ApplicationInstance.CompleteRequest();
+            }
+            catch (NotCommentAuthorException)
+            {
+                pnlDeleteError.Visible = true;
+            }
+            catch (InstanceNotFoundException)
+            {
+                pnlDeleteError.Visible = true;
+                LoadComments(productId);
+            }
         }
     }
 }

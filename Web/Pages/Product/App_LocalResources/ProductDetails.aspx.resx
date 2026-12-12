@@ -129,6 +129,9 @@
   <data name="colUser.HeaderText" xml:space="preserve">
     <value>Usuario</value>
   </data>
+  <data name="confirmDeleteComment" xml:space="preserve">
+    <value>return confirm('¿Estás seguro de que quieres eliminar este comentario?');</value>
+  </data>
   <data name="gvComments.EmptyDataText" xml:space="preserve">
     <value>Este producto todavía no tiene comentarios</value>
   </data>
@@ -138,6 +141,9 @@
   <data name="lclCommentAdded.Text" xml:space="preserve">
     <value>El comentario se ha publicado correctamente</value>
   </data>
+  <data name="lclCommentDeleted.Text" xml:space="preserve">
+    <value>El comentario se ha eliminado correctamente</value>
+  </data>
   <data name="lclComments.Text" xml:space="preserve">
     <value>Comentarios del producto</value>
   </data>
@@ -146,6 +152,9 @@
   </data>
   <data name="lclCreationDate.Text" xml:space="preserve">
     <value>Fecha de alta</value>
+  </data>
+  <data name="lclDeleteError.Text" xml:space="preserve">
+    <value>No se ha podido eliminar el comentario</value>
   </data>
   <data name="lclNotFound.Text" xml:space="preserve">
     <value>No se ha encontrado el producto solicitado</value>
@@ -161,6 +170,9 @@
   </data>
   <data name="lnkBack.Text" xml:space="preserve">
     <value>Volver a la búsqueda</value>
+  </data>
+  <data name="lnkDeleteComment.Text" xml:space="preserve">
+    <value>Eliminar</value>
   </data>
   <data name="lnkEditComment.Text" xml:space="preserve">
     <value>Modificar</value>

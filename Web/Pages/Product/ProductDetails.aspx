@@ -80,6 +80,22 @@
 
         </asp:Panel>
 
+        <asp:Panel ID="pnlCommentDeleted" runat="server"
+            Visible="false" CssClass="alert alert-success" role="status">
+
+            <asp:Localize ID="lclCommentDeleted" runat="server"
+                meta:resourcekey="lclCommentDeleted" />
+
+        </asp:Panel>
+
+        <asp:Panel ID="pnlDeleteError" runat="server"
+            Visible="false" CssClass="alert alert-danger" role="alert">
+
+            <asp:Localize ID="lclDeleteError" runat="server"
+                meta:resourcekey="lclDeleteError" />
+
+        </asp:Panel>
+
         <asp:Panel ID="pnlComments" runat="server"
             Visible="false" CssClass="mb-4">
 
@@ -102,7 +118,8 @@
                     AutoGenerateColumns="false" GridLines="None"
                     CssClass="table table-striped align-middle"
                     UseAccessibleHeader="true"
-                    EnableViewState="false"
+                    EnableViewState="true"
+                    OnRowCommand="GvCommentsRowCommand"
                     meta:resourcekey="gvComments">
 
                     <Columns>
@@ -121,10 +138,23 @@
                         <asp:TemplateField meta:resourcekey="colActions">
                             <ItemTemplate>
 
-                                <asp:HyperLink ID="lnkEditComment" runat="server"
-                                    NavigateUrl='<%# EditCommentUrl(Eval("CommentId")) %>'
-                                    Visible='<%# CanEditComment(Eval("UserId"), Eval("IsInReview")) %>'
-                                    meta:resourcekey="lnkEditComment" />
+                                <div class="d-flex flex-wrap gap-3">
+
+                                    <asp:HyperLink ID="lnkEditComment" runat="server"
+                                        NavigateUrl='<%# EditCommentUrl(Eval("CommentId")) %>'
+                                        Visible='<%# CanEditComment(Eval("UserId"), Eval("IsInReview")) %>'
+                                        meta:resourcekey="lnkEditComment" />
+
+                                    <asp:LinkButton ID="lnkDeleteComment" runat="server"
+                                        CssClass="text-danger"
+                                        CommandName="DeleteComment"
+                                        CommandArgument='<%# Eval("CommentId") %>'
+                                        Visible='<%# CanDeleteComment(Eval("UserId")) %>'
+                                        CausesValidation="false"
+                                        OnClientClick="<%$ Resources: confirmDeleteComment %>"
+                                        meta:resourcekey="lnkDeleteComment" />
+
+                                </div>
 
                             </ItemTemplate>
                         </asp:TemplateField>
