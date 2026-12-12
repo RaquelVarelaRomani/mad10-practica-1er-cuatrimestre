@@ -31,6 +31,18 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
         {
         }
 
+        //Esto permite liberar el contexto cuando termina cada petición HTTP.
+        protected void Application_EndRequest(object sender, EventArgs e)
+        {
+            IoCManagerNinject manager =
+                Application["managerIoC"] as IoCManagerNinject;
+
+            if (manager != null)
+            {
+                manager.ReleaseRequest(Context);
+            }
+        }
+
         protected void Application_AuthenticateRequest(object sender, EventArgs e)
         {
         }

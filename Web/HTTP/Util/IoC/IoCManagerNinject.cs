@@ -1,16 +1,18 @@
-﻿using Es.Udc.DotNet.PracticaMAD.Model.UserProfileDao;
-using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
+﻿using Es.Udc.DotNet.ModelUtil.IoC;
 using Es.Udc.DotNet.PracticaMAD.Model;
-using Es.Udc.DotNet.ModelUtil.IoC;
-using Ninject;
-using System.Configuration;
-using System.Data.Entity;
 using Es.Udc.DotNet.PracticaMAD.Model.Cache;
-using Es.Udc.DotNet.PracticaMAD.Model.ProductDao;
-using Es.Udc.DotNet.PracticaMAD.Model.SellerRatingDao;
 using Es.Udc.DotNet.PracticaMAD.Model.CommentDao;
 using Es.Udc.DotNet.PracticaMAD.Model.CommentReportDao;
+using Es.Udc.DotNet.PracticaMAD.Model.ProductDao;
+using Es.Udc.DotNet.PracticaMAD.Model.SellerRatingDao;
+using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
 using Es.Udc.DotNet.PracticaMAD.Model.TagDao;
+using Es.Udc.DotNet.PracticaMAD.Model.UserProfileDao;
+using Ninject;
+using System.Web;
+using Ninject.Activation.Caching;
+using System.Configuration;
+using System.Data.Entity;
 
 namespace Es.Udc.DotNet.PracticaMAD.HTTP.Util.IoC
 {
@@ -49,13 +51,20 @@ namespace Es.Udc.DotNet.PracticaMAD.HTTP.Util.IoC
 
             kernel.Bind<DbContext>().
                 To<PracticaMADModelEntities>().
-                InSingletonScope().
+                InScope(context => HttpContext.Current).
                 WithConstructorArgument("nameOrConnectionString", connectionString);
         }
 
         public T Resolve<T>()
         {
             return kernel.Get<T>();
+        }
+        public void ReleaseRequest(HttpContext context)
+        {
+            if (kernel != null && context != null)
+            {
+                kernel.Components.Get<ICache>().Clear(context);
+            }
         }
     }
 }

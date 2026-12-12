@@ -84,19 +84,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session
         public static readonly String USER_SESSION_ATTRIBUTE =
                "userSession";
 
-        private static IUserService userService;
-
-        public IUserService UserService
-        {
-            set { userService = value; }
-        }
-
-        static SessionManager()
+        private static IUserService GetUserService(HttpContext context)
         {
             IIoCManager iocManager =
-                (IIoCManager)HttpContext.Current.Application["managerIoC"];
+                (IIoCManager)context.Application["managerIoC"];
 
-            userService = iocManager.Resolve<IUserService>();
+            return iocManager.Resolve<IUserService>();
         }
 
         /// <summary>
@@ -112,7 +105,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session
             UserProfileDetails userProfileDetails)
         {
             /* Register user. */
-            long usrId = userService.RegisterUser(loginName, clearPassword,
+            long usrId = GetUserService(context).RegisterUser(loginName, clearPassword,
                 userProfileDetails);
 
             /* Insert necessary objects in the session. */
@@ -161,13 +154,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session
 
         public static void LoginWithGoogle(HttpContext context, string subject, UserProfileDetails details)
         {
-            LoginResult result = userService.LoginWithGoogle(subject, details);
+            LoginResult result = GetUserService(context).LoginWithGoogle(subject, details);
             CompleteExternalLogin(context, result);
         }
 
         private static void CompleteExternalLogin(HttpContext context, LoginResult result)
         {
-            UserProfileDetails details = userService.FindUserProfileDetails(result.UsrId);
+            UserProfileDetails details = GetUserService(context).FindUserProfileDetails(result.UsrId);
             var userSession = new UserSession
             {
                 UserProfileId = result.UsrId, FirstName = result.FirstName, IsExternal = true
@@ -206,7 +199,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session
              String loginName, String password, Boolean passwordIsEncrypted)
         {
             LoginResult loginResult =
-                userService.Login(loginName, password,
+                GetUserService(context).Login(loginName, password,
                     passwordIsEncrypted);
 
             /* Insert necessary objects in the session. */
@@ -216,7 +209,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session
             userSession.FirstName = loginResult.FirstName;
 
             UserProfileDetails details =
-                userService.FindUserProfileDetails(loginResult.UsrId);
+                GetUserService(context).FindUserProfileDetails(loginResult.UsrId);
 
             Locale locale = new Locale(details.Language, details.Country);
 
@@ -276,7 +269,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session
             UserSession userSession =
                 (UserSession)context.Session[USER_SESSION_ATTRIBUTE];
 
-            userService.UpdateUserProfileDetails(userSession.UserProfileId,
+            GetUserService(context).UpdateUserProfileDetails(userSession.UserProfileId,
                 userProfileDetails);
 
             /* Update user's session objects. */
@@ -300,7 +293,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session
                 (UserSession)context.Session[USER_SESSION_ATTRIBUTE];
 
             UserProfileDetails userProfileDetails =
-                userService.FindUserProfileDetails(userSession.UserProfileId);
+                GetUserService(context).FindUserProfileDetails(userSession.UserProfileId);
 
             return userProfileDetails;
         }
@@ -331,7 +324,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session
             UserSession userSession =
                 (UserSession)context.Session[USER_SESSION_ATTRIBUTE];
 
-            userService.ChangePassword(userSession.UserProfileId,
+            GetUserService(context).ChangePassword(userSession.UserProfileId,
                 oldClearPassword, newClearPassword);
 
             /* Remove cookies. */
@@ -395,7 +388,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session
             if (!IsUserAuthenticated(context) && context.User != null &&
                 context.User.Identity is FormsIdentity && context.User.Identity.IsAuthenticated)
             {
-                try { CompleteExternalLogin(context, userService.LoginExternal(context.User.Identity.Name)); }
+                try { CompleteExternalLogin(context, GetUserService(context).LoginExternal(context.User.Identity.Name)); }
                 catch (InstanceNotFoundException) { FormsAuthentication.SignOut(); }
             }
         }
