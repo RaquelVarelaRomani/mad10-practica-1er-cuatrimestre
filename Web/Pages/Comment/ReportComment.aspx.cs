@@ -127,6 +127,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
             {
                 ShowError("errInvalidReason");
             }
+            catch (InvalidOperationException)
+            {
+                pnlReportForm.Visible = false;
+                ShowError("errOwnComment");
+            }
             catch (InstanceNotFoundException)
             {
                 ShowNotFound();
