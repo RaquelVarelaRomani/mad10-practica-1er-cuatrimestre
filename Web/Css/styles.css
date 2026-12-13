@@ -185,3 +185,72 @@ body.bootstrap-layout {
 .catalog-keyword {
     max-width: 32rem;
 }
+
+/* Distribución del contenido y nube de etiquetas */
+
+.page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 20px;
+    align-items: start;
+    padding: 20px;
+    width: 100%;
+}
+
+    .page-layout > #content {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin: 0;
+    }
+
+.tag-sidebar {
+    min-width: 0;
+    padding-top: 48px;
+}
+
+    .tag-sidebar a {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.2;
+    }
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 991px) {
+    .page-layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 12px;
+    }
+
+    .tag-sidebar {
+        padding-top: 0;
+    }
+}
+
+/* Tamaños y colores de las etiquetas según su frecuencia */
+
+.tag-size-1 {
+    font-size: 1em;
+    color: #0055ff;
+}
+
+.tag-size-2 {
+    font-size: 1.4em;
+    color: #e00000;
+}
+
+.tag-size-3 {
+    font-size: 1.8em;
+    color: #8b00ff;
+}
+
+.tag-size-4 {
+    font-size: 2.5em;
+    color: #009e25;
+}
+
+.tag-sidebar a:hover {
+    text-decoration: underline !important;
+    color: #212529;
+}

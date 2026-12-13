@@ -239,5 +239,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
 
             pnlProductTags.Visible = tags.Count > 0;
         }
+        protected string TagUrl(object tagId)
+        {
+            string url = "~/Pages/Comment/CommentsByTag.aspx?tagId="
+                + Convert.ToString(tagId, CultureInfo.InvariantCulture);
+
+            return Response.ApplyAppPathModifier(ResolveUrl(url));
+        }
     }
 }

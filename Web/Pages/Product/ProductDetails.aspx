@@ -80,9 +80,10 @@
                     <asp:Repeater ID="rptProductTags" runat="server">
                         <ItemTemplate>
 
-                            <span class="badge rounded-pill bg-light text-primary border">
+                            <a href='<%# TagUrl(Eval("TagId")) %>'
+                                class="badge rounded-pill bg-light text-primary border text-decoration-none">
                                 <%#: Eval("TagName") %>
-                            </span>
+                            </a>
 
                         </ItemTemplate>
                     </asp:Repeater>
@@ -183,9 +184,10 @@
                                         DataSource='<%# Eval("Tags") %>'>
 
                                         <ItemTemplate>
-                                            <span class="badge rounded-pill bg-light text-primary border">
+                                            <a href='<%# TagUrl(Eval("TagId")) %>'
+                                                class="badge rounded-pill bg-light text-primary border text-decoration-none">
                                                 <%#: Eval("TagName") %>
-                                            </span>
+                                            </a>
                                         </ItemTemplate>
 
                                     </asp:Repeater>

@@ -10,39 +10,116 @@
         rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
         crossorigin="anonymous" />
-    <link href="~/Css/styles.css" rel="stylesheet" runat="server" />
+    <link href="~/Css/styles.css?v=4" rel="stylesheet" runat="server" />
 </head>
 <body class="bootstrap-layout">
     <div id="window">
         <form id="siteForm" runat="server">
             <nav class="navbar bg-white border-bottom" aria-label="Navegación principal">
                 <div class="container flex-wrap gap-2">
-                    <asp:HyperLink ID="lnkHome" runat="server" CssClass="navbar-brand fw-bold"
-                        NavigateUrl="~/Pages/MainPage.aspx" meta:resourcekey="lnkHome" />
+
+                    <asp:HyperLink ID="lnkHome" runat="server"
+                        CssClass="navbar-brand fw-bold"
+                        NavigateUrl="~/Pages/MainPage.aspx"
+                        meta:resourcekey="lnkHome" />
+
                     <div class="d-flex flex-wrap align-items-center gap-3">
-                        <asp:HyperLink ID="lnkFindProducts" runat="server" NavigateUrl="~/Pages/Product/FindProducts.aspx"
+
+                        <asp:HyperLink ID="lnkFindProducts" runat="server"
+                            NavigateUrl="~/Pages/Product/FindProducts.aspx"
                             meta:resourcekey="lnkFindProducts" />
-                        <asp:HyperLink ID="lnkSellerRatings" runat="server" NavigateUrl="~/Pages/Seller/SellerRatings.aspx"
+
+                        <asp:HyperLink ID="lnkSellerRatings" runat="server"
+                            NavigateUrl="~/Pages/Seller/SellerRatings.aspx"
                             meta:resourcekey="lnkSellerRatings" />
+
                         <asp:PlaceHolder ID="anonymousLinks" runat="server">
-                            <asp:HyperLink ID="lnkLogin" runat="server" NavigateUrl="~/Pages/User/Login.aspx" meta:resourcekey="lnkLogin" />
-                            <asp:HyperLink ID="lnkRegister" runat="server" NavigateUrl="~/Pages/User/Register.aspx" meta:resourcekey="lnkRegister" />
+
+                            <asp:HyperLink ID="lnkLogin" runat="server"
+                                NavigateUrl="~/Pages/User/Login.aspx"
+                                meta:resourcekey="lnkLogin" />
+
+                            <asp:HyperLink ID="lnkRegister" runat="server"
+                                NavigateUrl="~/Pages/User/Register.aspx"
+                                meta:resourcekey="lnkRegister" />
+
                         </asp:PlaceHolder>
-                        <asp:PlaceHolder ID="authenticatedLinks" runat="server" Visible="false">
-                            <span><asp:Literal ID="litFirstName" runat="server" Mode="Encode" /></span>
-                            <asp:HyperLink ID="lnkUpdateProfile" runat="server" NavigateUrl="~/Pages/User/UpdateProfile.aspx"
+
+                        <asp:PlaceHolder ID="authenticatedLinks" runat="server"
+                            Visible="false">
+
+                            <span>
+                                <asp:Literal ID="litFirstName" runat="server"
+                                    Mode="Encode" />
+                            </span>
+
+                            <asp:HyperLink ID="lnkUpdateProfile" runat="server"
+                                NavigateUrl="~/Pages/User/UpdateProfile.aspx"
                                 meta:resourcekey="lnkUpdateProfile" />
-                            <asp:HyperLink ID="lnkChangePassword" runat="server" NavigateUrl="~/Pages/User/ChangePassword.aspx"
+
+                            <asp:HyperLink ID="lnkChangePassword" runat="server"
+                                NavigateUrl="~/Pages/User/ChangePassword.aspx"
                                 meta:resourcekey="lnkChangePassword" />
-                            <asp:LinkButton ID="btnLogout" runat="server" CausesValidation="false"
-                                OnClick="BtnLogoutClick" meta:resourcekey="btnLogout" />
+
+                            <asp:LinkButton ID="btnLogout" runat="server"
+                                CausesValidation="false"
+                                OnClick="BtnLogoutClick"
+                                meta:resourcekey="btnLogout" />
+
                         </asp:PlaceHolder>
                     </div>
                 </div>
             </nav>
-            <main id="content">
-                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
-            </main>
+
+            <div class="page-layout">
+
+                <main id="content">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+
+                <aside class="tag-sidebar">
+
+                    <asp:Panel ID="pnlTagCloud" runat="server"
+                        CssClass="card border-0 shadow-sm rounded-4">
+
+                        <div class="card-body p-3">
+
+                            <h2 class="h5 fw-bold mb-3">
+                                <asp:Localize ID="lclTagCloud" runat="server"
+                                    meta:resourcekey="lclTagCloud" />
+                            </h2>
+
+                            <div class="d-flex flex-wrap justify-content-center
+                                align-items-center gap-2">
+
+                                <asp:Repeater ID="rptTagCloud" runat="server">
+
+                                    <ItemTemplate>
+
+                                        <a href='<%# TagUrl(Eval("TagId")) %>'
+                                            class='<%# "text-decoration-none fw-semibold "
+                                                + GetTagCssClass(Convert.ToInt32(Eval("Frequency"))) %>'>
+                                            <%#: Eval("TagName") %>
+                                        </a>
+
+                                    </ItemTemplate>
+
+                                </asp:Repeater>
+
+                            </div>
+
+                            <asp:Localize ID="lclNoTags" runat="server"
+                                Visible="false"
+                                meta:resourcekey="lclNoTags" />
+
+                        </div>
+
+                    </asp:Panel>
+
+                </aside>
+
+            </div>
+
         </form>
     </div>
 </body>
