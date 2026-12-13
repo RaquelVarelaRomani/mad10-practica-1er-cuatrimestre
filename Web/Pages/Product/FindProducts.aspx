@@ -42,7 +42,7 @@
                             <ItemTemplate>
                                 <asp:HyperLink ID="lnkSeller" runat="server"
                                     Text='<%# HttpUtility.HtmlEncode(Convert.ToString(Eval("SellerName"))) %>'
-                                    NavigateUrl='<%# RateSellerUrl(Eval("ProductId"), Eval("Name"), Eval("SellerName"), Eval("CategoryName")) %>' />
+                                    NavigateUrl='<%# RateSellerUrl(Eval("ProductId"), Eval("SellerName")) %>' />
                             </ItemTemplate>
                         </asp:TemplateField>
                         <asp:TemplateField meta:resourcekey="colComments">

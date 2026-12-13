@@ -143,58 +143,65 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Seller
         private void ConfigureRateSellerLink(string sellerLoginName)
         {
             long productId;
-            if (!Int64.TryParse(Request.QueryString["productId"], NumberStyles.Integer,
-                CultureInfo.InvariantCulture, out productId) || productId <= 0)
+
+            if (!Int64.TryParse(Request.QueryString["productId"],
+                NumberStyles.Integer, CultureInfo.InvariantCulture,
+                out productId) || productId <= 0)
             {
                 lnkRateSeller.Visible = false;
                 return;
             }
 
-            string url = "~/Pages/Seller/RateSeller.aspx?productId="
-                + productId.ToString(CultureInfo.InvariantCulture)
-                + "&sellerName=" + HttpUtility.UrlEncode(sellerLoginName);
-
-            string productName = Request.QueryString["productName"];
-            string categoryName = Request.QueryString["categoryName"];
-
-            if (!String.IsNullOrEmpty(productName))
+            try
             {
-                url += "&productName=" + HttpUtility.UrlEncode(productName);
-            }
-            if (!String.IsNullOrEmpty(categoryName))
-            {
-                url += "&categoryName=" + HttpUtility.UrlEncode(categoryName);
-            }
+                IIoCManager manager =
+                    (IIoCManager)Application["managerIoC"];
 
-            lnkRateSeller.NavigateUrl = Response.ApplyAppPathModifier(url);
-            lnkRateSeller.Visible = true;
+                IProductService productService =
+                    manager.Resolve<IProductService>();
+
+                ProductVO product =
+                    productService.FindProductById(productId);
+
+                if (!String.Equals(product.SellerName, sellerLoginName,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    lnkRateSeller.Visible = false;
+                    return;
+                }
+
+                string url = "~/Pages/Seller/RateSeller.aspx?productId="
+                    + productId.ToString(CultureInfo.InvariantCulture);
+
+                lnkRateSeller.NavigateUrl =
+                    Response.ApplyAppPathModifier(url);
+
+                lnkRateSeller.Visible = true;
+            }
+            catch (InstanceNotFoundException)
+            {
+                lnkRateSeller.Visible = false;
+            }
         }
 
-        private string BuildRatingsUrl(string sellerLoginName, bool showRatings, int startIndex)
+        private string BuildRatingsUrl(string sellerLoginName,
+    bool showRatings, int startIndex)
         {
             string url = "~/Pages/Seller/SellerRatings.aspx?seller="
                 + HttpUtility.UrlEncode(sellerLoginName);
 
             if (showRatings)
             {
-                url += "&showRatings=1&startIndex=" + startIndex.ToString(CultureInfo.InvariantCulture);
+                url += "&showRatings=1&startIndex="
+                    + startIndex.ToString(CultureInfo.InvariantCulture);
             }
 
             string productId = Request.QueryString["productId"];
-            string productName = Request.QueryString["productName"];
-            string categoryName = Request.QueryString["categoryName"];
 
             if (!String.IsNullOrEmpty(productId))
             {
-                url += "&productId=" + HttpUtility.UrlEncode(productId);
-            }
-            if (!String.IsNullOrEmpty(productName))
-            {
-                url += "&productName=" + HttpUtility.UrlEncode(productName);
-            }
-            if (!String.IsNullOrEmpty(categoryName))
-            {
-                url += "&categoryName=" + HttpUtility.UrlEncode(categoryName);
+                url += "&productId="
+                    + HttpUtility.UrlEncode(productId);
             }
 
             return url;

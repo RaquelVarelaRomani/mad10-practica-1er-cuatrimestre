@@ -13,6 +13,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Seller
 {
     public partial class RateSeller : SpecificCulturePage
     {
+        private ProductVO currentProduct;
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!EnsureAuthenticated())
@@ -33,10 +35,29 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Seller
                 return;
             }
 
+            try
+            {
+                IIoCManager manager =
+                    (IIoCManager)Application["managerIoC"];
+
+                IProductService productService =
+                    manager.Resolve<IProductService>();
+
+                currentProduct = productService.FindProductById(productId);
+
+                BindProductSummary(currentProduct);
+            }
+            catch (InstanceNotFoundException)
+            {
+                pnlNotFound.Visible = true;
+                pnlProductSummary.Visible = false;
+                pnlRateForm.Visible = false;
+                return;
+            }
+
             if (!IsPostBack)
             {
                 PopulateScoreDropDown();
-                BindProductSummaryFromQueryString();
 
                 bool rated = Request.QueryString["rated"] == "1";
                 pnlSuccess.Visible = rated;
@@ -44,15 +65,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Seller
 
                 if (rated)
                 {
-                    string sellerName = (Request.QueryString["sellerName"] ?? String.Empty).Trim();
-                    if (!String.IsNullOrEmpty(sellerName))
-                    {
-                        lnkViewSellerRatings.NavigateUrl = Response.ApplyAppPathModifier(
+                    lnkViewSellerRatings.NavigateUrl =
+                        Response.ApplyAppPathModifier(
                             "~/Pages/Seller/SellerRatings.aspx?seller="
-                            + HttpUtility.UrlEncode(sellerName)
+                            + HttpUtility.UrlEncode(currentProduct.SellerName)
                             + "&showRatings=1&startIndex=0");
-                        lnkViewSellerRatings.Visible = true;
-                    }
+
+                    lnkViewSellerRatings.Visible = true;
                 }
             }
         }
@@ -70,14 +89,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Seller
                 return;
             }
 
-            long productId;
-            if (!TryGetProductId(out productId))
+            if (currentProduct == null)
             {
-                pnlNotFound.Visible = true;
-                pnlProductSummary.Visible = false;
-                pnlRateForm.Visible = false;
                 return;
             }
+
+            long productId = currentProduct.ProductId;
 
             int score;
             if (!Int32.TryParse(ddlScore.SelectedValue, NumberStyles.Integer,
@@ -131,48 +148,20 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Seller
                 CultureInfo.InvariantCulture, out productId) && productId > 0;
         }
 
-        private void BindProductSummaryFromQueryString()
+        private void BindProductSummary(ProductVO product)
         {
-            string sellerName = (Request.QueryString["sellerName"] ?? String.Empty).Trim();
-            string productName = (Request.QueryString["productName"] ?? String.Empty).Trim();
-            string categoryName = (Request.QueryString["categoryName"] ?? String.Empty).Trim();
+            litSellerName.Text = product.SellerName;
+            litProductName.Text = product.Name;
+            litCategoryName.Text = product.CategoryName;
 
-            if (String.IsNullOrEmpty(sellerName) && String.IsNullOrEmpty(productName) && String.IsNullOrEmpty(categoryName))
-            {
-                pnlProductSummary.Visible = false;
-                return;
-            }
-
-            litSellerName.Text = sellerName;
-            litProductName.Text = productName;
-            litCategoryName.Text = categoryName;
             pnlProductSummary.Visible = true;
         }
 
         private string BuildRatedRedirectUrl(long productId)
         {
-            string url = "~/Pages/Seller/RateSeller.aspx?productId="
+            return "~/Pages/Seller/RateSeller.aspx?productId="
                 + productId.ToString(CultureInfo.InvariantCulture)
                 + "&rated=1";
-
-            string productName = Request.QueryString["productName"];
-            string sellerName = Request.QueryString["sellerName"];
-            string categoryName = Request.QueryString["categoryName"];
-
-            if (!String.IsNullOrEmpty(productName))
-            {
-                url += "&productName=" + HttpUtility.UrlEncode(productName);
-            }
-            if (!String.IsNullOrEmpty(sellerName))
-            {
-                url += "&sellerName=" + HttpUtility.UrlEncode(sellerName);
-            }
-            if (!String.IsNullOrEmpty(categoryName))
-            {
-                url += "&categoryName=" + HttpUtility.UrlEncode(categoryName);
-            }
-
-            return url;
         }
 
         private void PopulateScoreDropDown()

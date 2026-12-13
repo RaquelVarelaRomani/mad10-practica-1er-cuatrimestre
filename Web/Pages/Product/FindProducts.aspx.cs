@@ -77,16 +77,17 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                 + "&startIndex=" + startIndex.ToString(CultureInfo.InvariantCulture);
         }
 
-        protected string RateSellerUrl(object productId, object productName, object sellerName, object categoryName)
+        protected string RateSellerUrl(object productId, object sellerName)
         {
             string url = "~/Pages/Seller/SellerRatings.aspx?seller="
                 + HttpUtility.UrlEncode(Convert.ToString(sellerName))
-                + "&productId=" + HttpUtility.UrlEncode(Convert.ToString(productId, CultureInfo.InvariantCulture))
-                + "&productName=" + HttpUtility.UrlEncode(Convert.ToString(productName))
-                + "&categoryName=" + HttpUtility.UrlEncode(Convert.ToString(categoryName));
+                + "&productId="
+                + HttpUtility.UrlEncode(
+                    Convert.ToString(productId, CultureInfo.InvariantCulture));
 
             return Response.ApplyAppPathModifier(url);
         }
+
         protected string ProductDetailsUrl(object productId)
         {
             string url = "~/Pages/Product/ProductDetails.aspx?productId="
