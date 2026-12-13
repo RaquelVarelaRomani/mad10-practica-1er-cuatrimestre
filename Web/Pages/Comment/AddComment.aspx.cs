@@ -6,6 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Web.Security;
+using System.Linq;
+using System.Web;
+using System.Web.UI.WebControls;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
 {
@@ -41,6 +44,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
                         productService.FindProductById(productId);
 
                     litProductName.Text = product.Name;
+                    LoadTags();
 
                     lnkCancel.NavigateUrl = Response.ApplyAppPathModifier(
                         BuildProductDetailsUrl(productId));
@@ -91,7 +95,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
                     userSession.UserProfileId,
                     productId,
                     txtComment.Text,
-                    new List<string>());
+                    GetSelectedTagNames());
 
                 string url = BuildProductDetailsUrl(productId)
                     + "&commentAdded=1#comments";
@@ -101,9 +105,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
 
                 Context.ApplicationInstance.CompleteRequest();
             }
-            catch (ArgumentException)
+            catch (ArgumentException ex)
             {
-                ShowError("errInvalidComment");
+                ShowError(ex.ParamName == "tagNames"
+                    ? "errInvalidTag"
+                    : "errInvalidComment");
             }
             catch (InstanceNotFoundException)
             {
@@ -155,6 +161,38 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
             Context.ApplicationInstance.CompleteRequest();
 
             return false;
+        }
+        private void LoadTags()
+        {
+            IIoCManager manager =
+                (IIoCManager)Application["managerIoC"];
+
+            ITagService tagService =
+                manager.Resolve<ITagService>();
+
+            cblTags.Items.Clear();
+
+            foreach (TagVO tag in tagService.GetAllTags()
+                .OrderBy(t => t.TagName))
+            {
+                cblTags.Items.Add(new ListItem(
+                    HttpUtility.HtmlEncode(tag.TagName),
+                    tag.TagName));
+            }
+        }
+        private List<string> GetSelectedTagNames()
+        {
+            List<string> tagNames = cblTags.Items
+                .Cast<ListItem>()
+                .Where(item => item.Selected)
+                .Select(item => item.Value)
+                .ToList();
+
+            tagNames.AddRange(txtNewTags.Text.Split(
+                new[] { ',', '\r', '\n' },
+                StringSplitOptions.RemoveEmptyEntries));
+
+            return tagNames;
         }
     }
 }

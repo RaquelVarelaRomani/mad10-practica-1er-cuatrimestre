@@ -7,6 +7,9 @@ using System;
 using System.Globalization;
 using System.Linq;
 using System.Web.Security;
+using System.Collections.Generic;
+using System.Web;
+using System.Web.UI.WebControls;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
 {
@@ -71,6 +74,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
                     }
 
                     txtComment.Text = comment.Text;
+                    LoadTags(comment);
                     pnlCommentForm.Visible = true;
                 }
                 catch (InstanceNotFoundException)
@@ -119,7 +123,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
                     commentId,
                     userSession.UserProfileId,
                     txtComment.Text,
-                    comment.Tags.Select(t => t.TagName).ToList());
+                    GetSelectedTagNames());
 
                 string url = BuildProductDetailsUrl(comment.ProductId)
                     + "&commentUpdated=1#comments";
@@ -139,9 +143,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
                 pnlCommentForm.Visible = false;
                 ShowError("errInReview");
             }
-            catch (ArgumentException)
+            catch (ArgumentException ex)
             {
-                ShowError("errInvalidComment");
+                ShowError(ex.ParamName == "tagNames"
+                    ? "errInvalidTag"
+                    : "errInvalidComment");
             }
             catch (InstanceNotFoundException)
             {
@@ -194,6 +200,45 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
             Context.ApplicationInstance.CompleteRequest();
 
             return false;
+        }
+
+        private void LoadTags(CommentVO comment)
+        {
+            IIoCManager manager =
+                (IIoCManager)Application["managerIoC"];
+
+            ITagService tagService =
+                manager.Resolve<ITagService>();
+
+            cblTags.Items.Clear();
+
+            foreach (TagVO tag in tagService.GetAllTags()
+                .OrderBy(t => t.TagName))
+            {
+                ListItem item = new ListItem(
+                    HttpUtility.HtmlEncode(tag.TagName),
+                    tag.TagName);
+
+                item.Selected = comment.Tags.Any(
+                    t => t.TagId == tag.TagId);
+
+                cblTags.Items.Add(item);
+            }
+        }
+
+        private List<string> GetSelectedTagNames()
+        {
+            List<string> tagNames = cblTags.Items
+                .Cast<ListItem>()
+                .Where(item => item.Selected)
+                .Select(item => item.Value)
+                .ToList();
+
+            tagNames.AddRange(txtNewTags.Text.Split(
+                new[] { ',', '\r', '\n' },
+                StringSplitOptions.RemoveEmptyEntries));
+
+            return tagNames;
         }
     }
 }
