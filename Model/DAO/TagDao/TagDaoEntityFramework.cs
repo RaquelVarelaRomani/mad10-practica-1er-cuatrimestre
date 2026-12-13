@@ -71,5 +71,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.TagDao
                 .Take(count)
                 .ToList();
         }
+
+        public List<Tag> FindByProductId(long productId)
+        {
+            return Context.Set<Tag>()
+                .Where(t => t.Comments.Any(c => c.productId == productId))
+                .OrderBy(t => t.tagName)
+                .ToList();
+        }
     }
 }

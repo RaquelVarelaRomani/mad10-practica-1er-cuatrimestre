@@ -63,6 +63,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                     pnlProductDetails.Visible = true;
                     lnkAddComment.NavigateUrl = Response.ApplyAppPathModifier("~/Pages/Comment/AddComment.aspx?productId=" + productId.ToString(CultureInfo.InvariantCulture));
                     LoadComments(productId);
+                    LoadProductTags(productId);
                     pnlCommentAdded.Visible = Request.QueryString["commentAdded"] == "1";
                     pnlCommentUpdated.Visible = Request.QueryString["commentUpdated"] == "1";
                     pnlCommentDeleted.Visible = Request.QueryString["commentDeleted"] == "1";
@@ -222,6 +223,21 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                 + Convert.ToString(commentId, CultureInfo.InvariantCulture);
 
             return Response.ApplyAppPathModifier(url);
+        }
+        private void LoadProductTags(long productId)
+        {
+            IIoCManager manager =
+                (IIoCManager)Application["managerIoC"];
+
+            ITagService tagService =
+                manager.Resolve<ITagService>();
+
+            var tags = tagService.FindTagsByProductId(productId);
+
+            rptProductTags.DataSource = tags;
+            rptProductTags.DataBind();
+
+            pnlProductTags.Visible = tags.Count > 0;
         }
     }
 }

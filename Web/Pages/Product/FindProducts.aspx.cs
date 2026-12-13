@@ -115,5 +115,17 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
 
             return Response.ApplyAppPathModifier(url);
         }
+
+        protected bool HasTags(object productId)
+        {
+            IIoCManager manager =
+                (IIoCManager)Application["managerIoC"];
+
+            ITagService tagService =
+                manager.Resolve<ITagService>();
+
+            return tagService.FindTagsByProductId(
+                Convert.ToInt64(productId)).Count > 0;
+        }
     }
 }

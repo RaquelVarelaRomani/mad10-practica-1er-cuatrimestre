@@ -129,6 +129,9 @@
   <data name="colStatus.HeaderText" xml:space="preserve">
     <value>Estado</value>
   </data>
+  <data name="colTags.HeaderText" xml:space="preserve">
+    <value>Etiquetas</value>
+  </data>
   <data name="colUser.HeaderText" xml:space="preserve">
     <value>Usuario</value>
   </data>
@@ -167,6 +170,9 @@
   </data>
   <data name="lclNotFound.Text" xml:space="preserve">
     <value>No se ha encontrado el producto solicitado</value>
+  </data>
+  <data name="lclProductTags.Text" xml:space="preserve">
+    <value>Etiquetas del producto</value>
   </data>
   <data name="lclSeller.Text" xml:space="preserve">
     <value>Vendedor</value>
