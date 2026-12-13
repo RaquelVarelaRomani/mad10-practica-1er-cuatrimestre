@@ -235,5 +235,47 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
 
             Assert.Fail("Se esperaba la excepcion " + typeof(TException).Name);
         }
+
+        [TestMethod]
+        public void FindTagsByProductIdReturnsOnlyProductTags()
+        {
+            UserProfile author = CreateUser();
+            Product product = CreateProduct(author);
+            Product otherProduct = CreateProduct(author);
+
+            string firstTag = UniqueName("first");
+            string secondTag = UniqueName("second");
+            string otherTag = UniqueName("other");
+
+            commentService.AddComment(author.usrId, product.productId,
+                "Comentario 1", new List<string> { firstTag, secondTag });
+
+            commentService.AddComment(author.usrId, product.productId,
+                "Comentario 2", new List<string> { firstTag });
+
+            commentService.AddComment(author.usrId, otherProduct.productId,
+                "Comentario 3", new List<string> { otherTag });
+
+            var result = tagService.FindTagsByProductId(product.productId);
+
+            Assert.AreEqual(2, result.Count);
+            Assert.IsTrue(result.Any(t => t.TagName == firstTag));
+            Assert.IsTrue(result.Any(t => t.TagName == secondTag));
+            Assert.IsFalse(result.Any(t => t.TagName == otherTag));
+        }
+
+        [TestMethod]
+        public void FindTagsByProductIdReturnsEmptyListWithoutTags()
+        {
+            UserProfile author = CreateUser();
+            Product product = CreateProduct(author);
+
+            commentService.AddComment(author.usrId, product.productId,
+                "Comentario sin etiquetas", new List<string>());
+
+            var result = tagService.FindTagsByProductId(product.productId);
+
+            Assert.AreEqual(0, result.Count);
+        }
     }
 }

@@ -269,6 +269,21 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         }
 
         [TestMethod]
+        public void ReportOwnCommentThrowsInvalidOperationException()
+        {
+            long id = commentService.AddComment(
+                author.usrId, product.productId,
+                "Comentario propio", null);
+
+            Assert.AreEqual(0,
+                commentReportDao.GetNumberOfReportsByComment(id));
+
+            ExpectException<InvalidOperationException>(() =>
+                commentService.ReportComment(
+                    id, author.usrId, "Contenido inapropiado"));
+        }
+
+        [TestMethod]
         public void ThirdReportMarksCommentInReviewAndPreventsEditing()
         {
             // Este test presupone ReportThreshold = 3 en CommentService.
