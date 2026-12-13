@@ -58,6 +58,8 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
         /// <exception cref="InstanceNotFoundException"/>
         /// <exception cref="CommentAlreadyReportedException"/>
         /// <exception cref="ArgumentException"/>
+        /// <exception cref="InvalidOperationException"/>
+        /// El usuario intenta reportar su propio comentario.
         [Transactional]
         void ReportComment(long commentId, long userId, string reason);
 
