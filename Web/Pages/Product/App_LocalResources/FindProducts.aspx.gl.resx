@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="lclKeyword.Text" xml:space="preserve"><value>Palabra clave</value></data>
+  <data name="btnSearch.Text" xml:space="preserve"><value>Buscar</value></data>
+  <data name="lclHint.Text" xml:space="preserve"><value>Introduce unha única palabra contida no nome do produto.</value></data>
+  <data name="colName.HeaderText" xml:space="preserve"><value>Nome</value></data>
+  <data name="colCategory.HeaderText" xml:space="preserve"><value>Categoría</value></data>
+  <data name="colDate.HeaderText" xml:space="preserve"><value>Data de alta</value></data>
+  <data name="colSeller.HeaderText" xml:space="preserve"><value>Vendedor</value></data>
+  <data name="lnkPrevious.Text" xml:space="preserve"><value>Anterior</value></data>
+  <data name="lnkNext.Text" xml:space="preserve"><value>Seguinte</value></data>
+  <data name="colComments.HeaderText" xml:space="preserve"><value>Comentarios</value></data>
+  <data name="lnkViewComments.Text" xml:space="preserve"><value>Ver comentarios</value></data>
+  <data name="PageResource.Title" xml:space="preserve"><value>Catálogo de produtos</value></data>
+  <data name="lclTitle.Text" xml:space="preserve"><value>Catálogo de produtos</value></data>
+  <data name="productList.EmptyDataText" xml:space="preserve"><value>Non se atoparon produtos</value></data>
+  <data name="lnkClearSearch.Text" xml:space="preserve"><value>Limpar busca</value></data>
+  <data name="lnkAddComment.Text" xml:space="preserve"><value>Engadir comentario</value></data>
+  <data name="colTags.HeaderText" xml:space="preserve"><value>Etiquetas</value></data>
+  <data name="lnkViewTags.Text" xml:space="preserve"><value>Ver etiquetas</value></data>
+  <data name="rfvKeyword.ErrorMessage" xml:space="preserve"><value>Introduce unha palabra clave para realizar a busca.</value></data>
+  <data name="revKeyword.ErrorMessage" xml:space="preserve"><value>Introduce unha única palabra clave sen espazos (máximo 150 caracteres).</value></data>
+</root>
+

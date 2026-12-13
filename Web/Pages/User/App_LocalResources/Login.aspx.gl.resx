@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PageResource.Title" xml:space="preserve"><value>Iniciar sesión</value></data>
+  <data name="lclTitle.Text" xml:space="preserve"><value>Iniciar sesión</value></data>
+  <data name="lclLogin.Text" xml:space="preserve"><value>Seudónimo</value></data>
+  <data name="rfvLogin.ErrorMessage" xml:space="preserve"><value>Introduce o teu seudónimo.</value></data>
+  <data name="revLoginLength.ErrorMessage" xml:space="preserve"><value>O seudónimo non pode superar os 30 caracteres.</value></data>
+  <data name="lblLoginError.Text" xml:space="preserve"><value>Non existe unha conta con ese seudónimo.</value></data>
+  <data name="lclPassword.Text" xml:space="preserve"><value>Contrasinal</value></data>
+  <data name="rfvPassword.ErrorMessage" xml:space="preserve"><value>Introduce o teu contrasinal.</value></data>
+  <data name="lblPasswordError.Text" xml:space="preserve"><value>O contrasinal non é correcto.</value></data>
+  <data name="cbRememberPassword.Text" xml:space="preserve"><value>Lembrar contrasinal</value></data>
+  <data name="btnLogin.Text" xml:space="preserve"><value>Entrar</value></data>
+  <data name="lnkRegister.Text" xml:space="preserve"><value>Non tes conta? Rexístrate</value></data>
+  <data name="btnGoogleLogin.Text" xml:space="preserve"><value>Continuar con Google</value></data>
+  <data name="GoogleError.cancelled" xml:space="preserve"><value>Cancelaches o acceso con Google. Podes tentalo de novo.</value></data>
+  <data name="GoogleError.expired" xml:space="preserve"><value>A solicitude de acceso con Google caducou ou non é válida. Téntao de novo.</value></data>
+  <data name="GoogleError.failed" xml:space="preserve"><value>Non se puido iniciar sesión con Google. Téntao de novo.</value></data>
+  <data name="GoogleError.unavailable" xml:space="preserve"><value>O acceso con Google non está dispoñible neste momento.</value></data>
+</root>
+

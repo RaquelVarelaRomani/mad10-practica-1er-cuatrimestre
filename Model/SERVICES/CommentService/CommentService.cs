@@ -13,9 +13,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
 {
     public class CommentService : ICommentService
     {
-        // Ajustar si habeis establecido otro umbral para la practica.
-        private const int ReportThreshold = 3;
-
         private readonly ICommentDao commentDao;
         private readonly ICommentReportDao commentReportDao;
         private readonly ITagDao tagDao;
@@ -139,7 +136,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
             };
             commentReportDao.Create(report);
 
-            if (!comment.isInReview && existingReports + 1 >= ReportThreshold)
+            if (!comment.isInReview && existingReports + 1 >= ModelConstants.CommentReportThreshold)
             {
                 comment.isInReview = true;
                 commentDao.Update(comment);
@@ -204,9 +201,9 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
 
-            if (names.Any(n => n.Length > 50))
+            if (names.Any(n => n.Length > ModelConstants.MaxTagNameLength))
                 throw new ArgumentException(
-                    "Los nombres de etiquetas no pueden superar 50 caracteres.",
+                    string.Format("Los nombres de etiquetas no pueden superar {0} caracteres.", ModelConstants.MaxTagNameLength),
                     nameof(tagNames));
 
             return names;
@@ -220,9 +217,9 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
                     "El comentario no puede estar vacio.", nameof(text));
 
             string validText = text.Trim();
-            if (validText.Length > 1000)
+            if (validText.Length > ModelConstants.MaxCommentTextLength)
                 throw new ArgumentException(
-                    "El comentario no puede superar los 1000 caracteres.",
+                    string.Format("El comentario no puede superar los {0} caracteres.", ModelConstants.MaxCommentTextLength),
                     nameof(text));
 
             return validText;
@@ -237,9 +234,9 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
                     nameof(reason));
 
             string validReason = reason.Trim();
-            if (validReason.Length > 255)
+            if (validReason.Length > ModelConstants.MaxReportReasonLength)
                 throw new ArgumentException(
-                    "El motivo no puede superar los 255 caracteres.",
+                    string.Format("El motivo no puede superar los {0} caracteres.", ModelConstants.MaxReportReasonLength),
                     nameof(reason));
 
             return validReason;

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="btnSaveComment.Text" xml:space="preserve"><value>Gardar cambios</value></data>
+  <data name="errInReview" xml:space="preserve"><value>Non podes modificar un comentario que está en revisión</value></data>
+  <data name="errInvalidComment" xml:space="preserve"><value>O comentario debe conter entre 1 e 1000 caracteres</value></data>
+  <data name="errInvalidTag" xml:space="preserve"><value>As etiquetas non poden superar os 50 caracteres</value></data>
+  <data name="errNotAuthor" xml:space="preserve"><value>Non podes modificar un comentario doutro usuario</value></data>
+  <data name="lclComment.Text" xml:space="preserve"><value>Comentario</value></data>
+  <data name="lclCommentHint.Text" xml:space="preserve"><value>Escribe un comentario de ata 1000 caracteres</value></data>
+  <data name="lclExistingTags.Text" xml:space="preserve"><value>Selecciona as etiquetas existentes que queiras utilizar</value></data>
+  <data name="lclNewTags.Text" xml:space="preserve"><value>Novas etiquetas</value></data>
+  <data name="lclNewTagsHint.Text" xml:space="preserve"><value>Escribe as etiquetas separadas por comas ou saltos de liña. Máximo 50 caracteres por etiqueta.</value></data>
+  <data name="lclNotFound.Text" xml:space="preserve"><value>Non se atopou o comentario solicitado</value></data>
+  <data name="lclProduct.Text" xml:space="preserve"><value>Produto</value></data>
+  <data name="lclTags.Text" xml:space="preserve"><value>Etiquetas (opcional)</value></data>
+  <data name="lclTitle.Text" xml:space="preserve"><value>Modificar comentario</value></data>
+  <data name="lnkBack.Text" xml:space="preserve"><value>Volver ao catálogo</value></data>
+  <data name="lnkCancel.Text" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="PageResource.Title" xml:space="preserve"><value>Modificar comentario</value></data>
+  <data name="revCommentLength.ErrorMessage" xml:space="preserve"><value>O comentario non pode superar os 1000 caracteres</value></data>
+  <data name="rfvComment.ErrorMessage" xml:space="preserve"><value>Debes introducir un comentario</value></data>
+</root>
+

@@ -20,12 +20,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
     [TestClass]
     public class IProductSearchCacheTest
     {
-        private static IKernel kernel;
-        private static IProductService productService;
-        private static ISearchCache searchCache;
-        private static IProductDao productDao;
-        private static ICategoryDao categoryDao;
-        private static IUserProfileDao userProfileDao;
+        private IKernel kernel;
+        private IProductService productService;
+        private ISearchCache searchCache;
+        private IProductDao productDao;
+        private ICategoryDao categoryDao;
+        private IUserProfileDao userProfileDao;
 
         private TransactionScope transaction;
 
@@ -33,9 +33,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
 
         #region Additional test attributes
 
-        [ClassInitialize]
-        public static void MyClassInitialize(TestContext testContext)
+        [TestInitialize]
+        public void MyTestInitialize()
         {
+            transaction = new TransactionScope();
             kernel = TestManager.ConfigureNInjectKernel();
 
             productService = kernel.Get<IProductService>();
@@ -43,26 +44,31 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             productDao = kernel.Get<IProductDao>();
             categoryDao = kernel.Get<ICategoryDao>();
             userProfileDao = kernel.Get<IUserProfileDao>();
-        }
-
-        [ClassCleanup]
-        public static void MyClassCleanup()
-        {
-            TestManager.ClearNInjectKernel(kernel);
-        }
-
-        [TestInitialize]
-        public void MyTestInitialize()
-        {
-            transaction = new TransactionScope();
             searchCache.Clear();
         }
 
         [TestCleanup]
         public void MyTestCleanup()
         {
-            searchCache.Clear();
-            transaction.Dispose();
+            try
+            {
+                if (searchCache != null)
+                {
+                    searchCache.Clear();
+                }
+
+                if (kernel != null)
+                {
+                    TestManager.ClearNInjectKernel(kernel);
+                }
+            }
+            finally
+            {
+                if (transaction != null)
+                {
+                    transaction.Dispose();
+                }
+            }
         }
 
         #endregion
@@ -74,7 +80,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             return prefix + "_" + Guid.NewGuid().ToString("N").Substring(0, 8);
         }
 
-        private static UserProfile CreateSeller(string loginPrefix = "cacheSeller")
+        private UserProfile CreateSeller(string loginPrefix = "cacheSeller")
         {
             string uniqueLogin = UniqueToken(loginPrefix);
 
@@ -94,7 +100,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             return seller;
         }
 
-        private static Category CreateCategory(string namePrefix = "CatCache")
+        private Category CreateCategory(string namePrefix = "CatCache")
         {
             Category category = new Category
             {
@@ -105,7 +111,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             return category;
         }
 
-        private static Product CreateProduct(string productName, Category category, UserProfile seller)
+        private Product CreateProduct(string productName, Category category, UserProfile seller)
         {
             Product product = new Product
             {

@@ -13,7 +13,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
     {
         protected void Page_Init(object sender, EventArgs e)
         {
-            ViewStateUserKey = Session.SessionID;
+            if (Session != null && SessionManager.IsUserAuthenticated(Context))
+            {
+                ViewStateUserKey = Session.SessionID;
+            }
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -60,8 +63,18 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Comment
                         + "#comments");
 
                     pnlCommentSummary.Visible = true;
-                    pnlReportForm.Visible = true;
                     lnkCancel.Visible = true;
+
+                    UserSession userSession =
+                        SessionManager.GetUserSession(Context);
+
+                    if (comment.UserId == userSession.UserProfileId)
+                    {
+                        ShowError("errOwnComment");
+                        return;
+                    }
+
+                    pnlReportForm.Visible = true;
                 }
                 catch (InstanceNotFoundException)
                 {

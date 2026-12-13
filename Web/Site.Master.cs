@@ -1,4 +1,5 @@
 using Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session;
+using Es.Udc.DotNet.PracticaMAD.Web.HTTP.Util;
 using System;
 using System.Web.UI;
 using Es.Udc.DotNet.ModelUtil.IoC;
@@ -60,11 +61,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
 
         public string GetTagCssClass(int frequency)
         {
-            if (frequency > 20)
+            if (frequency > WebConstants.TagCloudSize4Threshold)
                 return "tag-size-4";
-            else if (frequency > 10)
+            else if (frequency > WebConstants.TagCloudSize3Threshold)
                 return "tag-size-3";
-            else if (frequency > 5)
+            else if (frequency > WebConstants.TagCloudSize2Threshold)
                 return "tag-size-2";
             else
                 return "tag-size-1";

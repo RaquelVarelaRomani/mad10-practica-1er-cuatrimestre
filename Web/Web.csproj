@@ -120,6 +120,12 @@
     <Content Include="Css\styles.css" />
     <Content Include="Default.aspx" />
     <Content Include="App_LocalResources\Site.Master.resx" />
+    <Content Include="App_LocalResources\Site.Master.en.resx" />
+    <Content Include="App_LocalResources\Site.Master.gl.resx" />
+    <Content Include="Pages\Errors\InternalError.aspx" />
+    <Content Include="Pages\Errors\App_LocalResources\InternalError.aspx.resx" />
+    <Content Include="Pages\Errors\App_LocalResources\InternalError.aspx.en.resx" />
+    <Content Include="Pages\Errors\App_LocalResources\InternalError.aspx.gl.resx" />
     <Content Include="Pages\Comment\AddComment.aspx" />
     <Content Include="Pages\Comment\CommentsByTag.aspx" />
     <Content Include="Pages\Comment\EditComment.aspx" />
@@ -130,6 +136,8 @@
     <None Include="OAuth.local.config.example" />
     <Content Include="Pages\Product\FindProducts.aspx" />
     <Content Include="Pages\Product\App_LocalResources\FindProducts.aspx.resx" />
+    <Content Include="Pages\Product\App_LocalResources\FindProducts.aspx.en.resx" />
+    <Content Include="Pages\Product\App_LocalResources\FindProducts.aspx.gl.resx" />
     <Content Include="Pages\Seller\RateSeller.aspx" />
     <Content Include="Pages\Seller\App_LocalResources\RateSeller.aspx.resx" />
     <Content Include="Pages\Seller\App_LocalResources\RateSeller.aspx.en.resx" />
@@ -140,12 +148,20 @@
     <Content Include="Pages\Seller\App_LocalResources\SellerRatings.aspx.gl.resx" />
     <Content Include="Pages\User\Login.aspx" />
     <Content Include="Pages\User\App_LocalResources\Login.aspx.resx" />
+    <Content Include="Pages\User\App_LocalResources\Login.aspx.en.resx" />
+    <Content Include="Pages\User\App_LocalResources\Login.aspx.gl.resx" />
     <Content Include="Pages\User\Register.aspx" />
     <Content Include="Pages\User\UpdateProfile.aspx" />
     <Content Include="Pages\User\ChangePassword.aspx" />
     <Content Include="Pages\User\App_LocalResources\ChangePassword.aspx.resx" />
+    <Content Include="Pages\User\App_LocalResources\ChangePassword.aspx.en.resx" />
+    <Content Include="Pages\User\App_LocalResources\ChangePassword.aspx.gl.resx" />
     <Content Include="Pages\User\App_LocalResources\UpdateProfile.aspx.resx" />
+    <Content Include="Pages\User\App_LocalResources\UpdateProfile.aspx.en.resx" />
+    <Content Include="Pages\User\App_LocalResources\UpdateProfile.aspx.gl.resx" />
     <Content Include="Pages\User\App_LocalResources\Register.aspx.resx" />
+    <Content Include="Pages\User\App_LocalResources\Register.aspx.en.resx" />
+    <Content Include="Pages\User\App_LocalResources\Register.aspx.gl.resx" />
     <Content Include="Site.Master" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -244,6 +260,14 @@
       <DependentUpon>SellerRatings.aspx</DependentUpon>
     </Compile>
     <Compile Include="HTTP\Util\CookiesManager.cs" />
+    <Compile Include="HTTP\Util\WebConstants.cs" />
+    <Compile Include="Pages\Errors\InternalError.aspx.cs">
+      <DependentUpon>InternalError.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Errors\InternalError.aspx.designer.cs">
+      <DependentUpon>InternalError.aspx</DependentUpon>
+    </Compile>
     <Compile Include="HTTP\View\ApplicationObjects\Countries.cs" />
     <Compile Include="HTTP\View\ApplicationObjects\Languages.cs" />
     <Compile Include="HTTP\View\ApplicationObjects\Locale.cs" />
@@ -326,23 +350,33 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Pages\Product\App_LocalResources\ProductDetails.aspx.resx" />
+    <Content Include="Pages\Product\App_LocalResources\ProductDetails.aspx.en.resx" />
+    <Content Include="Pages\Product\App_LocalResources\ProductDetails.aspx.gl.resx" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Pages\App_LocalResources\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Pages\Comment\App_LocalResources\AddComment.aspx.resx" />
+    <Content Include="Pages\Comment\App_LocalResources\AddComment.aspx.en.resx" />
+    <Content Include="Pages\Comment\App_LocalResources\AddComment.aspx.gl.resx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Pages\Comment\App_LocalResources\EditComment.aspx.resx" />
+    <Content Include="Pages\Comment\App_LocalResources\EditComment.aspx.en.resx" />
+    <Content Include="Pages\Comment\App_LocalResources\EditComment.aspx.gl.resx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Pages\Comment\App_LocalResources\ReportComment.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="Pages\Comment\App_LocalResources\ReportComment.aspx.en.resx" />
+    <Content Include="Pages\Comment\App_LocalResources\ReportComment.aspx.gl.resx" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Pages\Comment\App_LocalResources\CommentsByTag.aspx.resx" />
+    <Content Include="Pages\Comment\App_LocalResources\CommentsByTag.aspx.en.resx" />
+    <Content Include="Pages\Comment\App_LocalResources\CommentsByTag.aspx.gl.resx" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

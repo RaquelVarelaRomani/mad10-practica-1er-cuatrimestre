@@ -2,7 +2,9 @@
 using Es.Udc.DotNet.ModelUtil.IoC;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
 using Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session;
+using Es.Udc.DotNet.PracticaMAD.Web.HTTP.Util;
 using Es.Udc.DotNet.PracticaMAD.Model.Exceptions;
+using System.Web;
 using System.Web.UI.WebControls;
 using System.Web.Security;
 using System;
@@ -12,7 +14,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
 {
     public partial class ProductDetails : SpecificCulturePage
     {
-        private const int PageSize = 10;
+        private const int PageSize = WebConstants.DefaultPageSize;
 
         private int StartIndex
         {
@@ -26,7 +28,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
         }
         protected void Page_Init(object sender, EventArgs e)
         {
-            ViewStateUserKey = Session.SessionID;
+            if (Session != null && SessionManager.IsUserAuthenticated(Context))
+            {
+                ViewStateUserKey = Session.SessionID;
+            }
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -58,7 +63,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
                     litCategoryName.Text = product.CategoryName;
                     litCreationDate.Text =
                         product.CreationDate.ToString("dd/MM/yyyy");
-                    litSellerName.Text = product.SellerName;
+                    lnkSellerName.Text = HttpUtility.HtmlEncode(product.SellerName);
+                    lnkSellerName.NavigateUrl = Response.ApplyAppPathModifier(
+                        "~/Pages/Seller/SellerRatings.aspx?seller="
+                        + HttpUtility.UrlEncode(product.SellerName)
+                        + "&productId="
+                        + productId.ToString(CultureInfo.InvariantCulture));
 
                     pnlProductDetails.Visible = true;
                     lnkAddComment.NavigateUrl = Response.ApplyAppPathModifier("~/Pages/Comment/AddComment.aspx?productId=" + productId.ToString(CultureInfo.InvariantCulture));

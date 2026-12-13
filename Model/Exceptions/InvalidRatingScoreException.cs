@@ -12,7 +12,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.Exceptions
         public int Score { get; private set; }
 
         public InvalidRatingScoreException(int score)
-            : base(String.Format("La puntuacion {0} no es valida. Debe estar comprendida entre 1 y 5.", score))
+            : base(String.Format(
+                "La puntuacion {0} no es valida. Debe estar comprendida entre {1} y {2}.",
+                score,
+                ModelConstants.MinSellerRatingScore,
+                ModelConstants.MaxSellerRatingScore))
         {
             this.Score = score;
         }

@@ -52,13 +52,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         {
             try
             {
-                if (transactionScope != null)
-                    transactionScope.Dispose(); // Rollback: nunca llamamos a Complete()
+                if (kernel != null)
+                    TestManager.ClearNInjectKernel(kernel);
             }
             finally
             {
-                if (kernel != null)
-                    TestManager.ClearNInjectKernel(kernel);
+                if (transactionScope != null)
+                    transactionScope.Dispose(); // Rollback: nunca llamamos a Complete()
             }
         }
 
@@ -142,9 +142,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             Category cat = new Category { categoryName = "Cat_" + Guid.NewGuid().ToString("N").Substring(0, 5) };
             categoryDao.Create(cat);
 
+            string uniqueKeyword = "GamingDao_" + Guid.NewGuid().ToString("N").Substring(0, 8);
             Product product = new Product
             {
-                productName = "Portátil Gaming Pro",
+                productName = "Portátil " + uniqueKeyword + " Pro",
                 creationDate = DateTime.Now,
                 description = "Portátil de alta gama",
                 image = "http://example.com/laptop.jpg",
@@ -157,10 +158,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             Product found = productDao.Find(product.productId);
             Assert.AreEqual(product, found);
 
-            List<Product> searchResults = productDao.FindByKeywords("gaming", cat.categoryId, 0, 10);
+            List<Product> searchResults = productDao.FindByKeywords(uniqueKeyword, cat.categoryId, 0, 10);
             Assert.IsTrue(searchResults.Count >= 1);
 
-            int count = productDao.GetNumberOfProductsByKeywords("gaming", cat.categoryId);
+            int count = productDao.GetNumberOfProductsByKeywords(uniqueKeyword, cat.categoryId);
             Assert.IsTrue(count >= 1);
 
             List<Product> sellerProducts = productDao.FindBySellerId(seller.usrId, 0, 10);

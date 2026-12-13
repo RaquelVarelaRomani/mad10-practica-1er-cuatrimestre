@@ -95,7 +95,8 @@
                     <div class="col-12 col-md-6">
                         <asp:Label ID="lclLanguage" runat="server" CssClass="form-label fw-semibold" AssociatedControlID="ddlLanguage"
                             meta:resourcekey="lclLanguage" />
-                        <asp:DropDownList ID="ddlLanguage" runat="server" CssClass="form-select" />
+                        <asp:DropDownList ID="ddlLanguage" runat="server" CssClass="form-select"
+                            AutoPostBack="true" OnSelectedIndexChanged="DdlLanguageSelectedIndexChanged" />
                         <asp:RequiredFieldValidator ID="rfvLanguage" runat="server"
                             ControlToValidate="ddlLanguage" ValidationGroup="Register"
                             CssClass="text-danger small" Display="Dynamic" meta:resourcekey="rfvLanguage" />

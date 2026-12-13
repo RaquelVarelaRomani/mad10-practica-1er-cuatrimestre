@@ -171,4 +171,10 @@
   <data name="lnkViewTags.Text" xml:space="preserve">
     <value>Ver etiquetas</value>
   </data>
+  <data name="rfvKeyword.ErrorMessage" xml:space="preserve">
+    <value>Introduce una palabra clave para realizar la búsqueda.</value>
+  </data>
+  <data name="revKeyword.ErrorMessage" xml:space="preserve">
+    <value>Introduce una única palabra clave sin espacios (máximo 150 caracteres).</value>
+  </data>
 </root>

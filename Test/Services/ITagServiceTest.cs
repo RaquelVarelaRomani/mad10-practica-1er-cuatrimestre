@@ -47,13 +47,13 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         {
             try
             {
-                if (transactionScope != null)
-                    transactionScope.Dispose(); // Rollback
+                if (kernel != null)
+                    TestManager.ClearNInjectKernel(kernel);
             }
             finally
             {
-                if (kernel != null)
-                    TestManager.ClearNInjectKernel(kernel);
+                if (transactionScope != null)
+                    transactionScope.Dispose(); // Rollback
             }
         }
 

@@ -2,6 +2,7 @@ using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.ModelUtil.IoC;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
 using Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session;
+using Es.Udc.DotNet.PracticaMAD.Web.HTTP.Util;
 using System;
 using System.Globalization;
 using System.Web;
@@ -10,7 +11,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Seller
 {
     public partial class SellerRatings : SpecificCulturePage
     {
-        private const int PageSize = 10;
+        private const int PageSize = WebConstants.DefaultPageSize;
 
         private string SellerLoginName
         {

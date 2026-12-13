@@ -12,7 +12,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.Cache
     /// </summary>
     public class SearchCache : ISearchCache
     {
-        public const int DefaultMaxEntries = 5;
+        public const int DefaultMaxEntries = ModelConstants.DefaultSearchCacheMaxEntries;
 
         private readonly int maxEntries;
         private readonly MemoryCache memoryCache;

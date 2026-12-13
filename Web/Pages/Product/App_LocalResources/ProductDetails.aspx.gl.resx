@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="colActions.HeaderText" xml:space="preserve"><value>Accións</value></data>
+  <data name="colComment.HeaderText" xml:space="preserve"><value>Comentario</value></data>
+  <data name="colDate.HeaderText" xml:space="preserve"><value>Data</value></data>
+  <data name="colStatus.HeaderText" xml:space="preserve"><value>Estado</value></data>
+  <data name="colTags.HeaderText" xml:space="preserve"><value>Etiquetas</value></data>
+  <data name="colUser.HeaderText" xml:space="preserve"><value>Usuario</value></data>
+  <data name="confirmDeleteComment" xml:space="preserve"><value>return confirm('Estás seguro de que queres eliminar este comentario?');</value></data>
+  <data name="gvComments.EmptyDataText" xml:space="preserve"><value>Este produto aínda non ten comentarios</value></data>
+  <data name="lblInReview.Text" xml:space="preserve"><value>En revisión</value></data>
+  <data name="lclCategory.Text" xml:space="preserve"><value>Categoría</value></data>
+  <data name="lclCommentAdded.Text" xml:space="preserve"><value>O comentario publicouse correctamente</value></data>
+  <data name="lclCommentDeleted.Text" xml:space="preserve"><value>O comentario eliminouse correctamente</value></data>
+  <data name="lclCommentReported.Text" xml:space="preserve"><value>O comentario reportouse correctamente</value></data>
+  <data name="lclComments.Text" xml:space="preserve"><value>Comentarios do produto</value></data>
+  <data name="lclCommentUpdated.Text" xml:space="preserve"><value>O comentario modificouse correctamente</value></data>
+  <data name="lclCreationDate.Text" xml:space="preserve"><value>Data de alta</value></data>
+  <data name="lclDeleteError.Text" xml:space="preserve"><value>Non se puido eliminar o comentario</value></data>
+  <data name="lclNotFound.Text" xml:space="preserve"><value>Non se atopou o produto solicitado</value></data>
+  <data name="lclProductTags.Text" xml:space="preserve"><value>Etiquetas do produto</value></data>
+  <data name="lclSeller.Text" xml:space="preserve"><value>Vendedor</value></data>
+  <data name="lclTitle.Text" xml:space="preserve"><value>Detalles do produto</value></data>
+  <data name="lnkAddComment.Text" xml:space="preserve"><value>Engadir comentario</value></data>
+  <data name="lnkBack.Text" xml:space="preserve"><value>Volver á busca</value></data>
+  <data name="lnkDeleteComment.Text" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="lnkEditComment.Text" xml:space="preserve"><value>Modificar</value></data>
+  <data name="lnkNext.Text" xml:space="preserve"><value>Seguinte</value></data>
+  <data name="lnkPrevious.Text" xml:space="preserve"><value>Anterior</value></data>
+  <data name="lnkReportComment.Text" xml:space="preserve"><value>Reportar</value></data>
+  <data name="PageResource.Title" xml:space="preserve"><value>Detalles do produto</value></data>
+</root>
+

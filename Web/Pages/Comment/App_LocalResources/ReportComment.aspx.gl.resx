@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="btnReportComment.Text" xml:space="preserve"><value>Reportar comentario</value></data>
+  <data name="errAlreadyReported" xml:space="preserve"><value>Xa reportaches este comentario anteriormente</value></data>
+  <data name="errInvalidReason" xml:space="preserve"><value>O motivo debe conter entre 1 e 255 caracteres</value></data>
+  <data name="errOwnComment" xml:space="preserve"><value>Non podes reportar o teu propio comentario</value></data>
+  <data name="lclAuthor.Text" xml:space="preserve"><value>Autor:</value></data>
+  <data name="lclNotFound.Text" xml:space="preserve"><value>Non se atopou o comentario solicitado</value></data>
+  <data name="lclProduct.Text" xml:space="preserve"><value>Produto:</value></data>
+  <data name="lclReason.Text" xml:space="preserve"><value>Motivo do reporte</value></data>
+  <data name="lclReasonHint.Text" xml:space="preserve"><value>Indica por que consideras inapropiado este comentario. Máximo 255 caracteres.</value></data>
+  <data name="lclTitle.Text" xml:space="preserve"><value>Reportar comentario</value></data>
+  <data name="lnkBack.Text" xml:space="preserve"><value>Volver ao catálogo</value></data>
+  <data name="lnkCancel.Text" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="PageResource.Title" xml:space="preserve"><value>Reportar comentario</value></data>
+  <data name="revReasonLength.ErrorMessage" xml:space="preserve"><value>O motivo non pode superar os 255 caracteres</value></data>
+  <data name="rfvReason.ErrorMessage" xml:space="preserve"><value>Debes introducir un motivo</value></data>
+</root>
+

@@ -111,6 +111,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Services\ICommentServiceTest.cs" />
+    <Compile Include="Services\ComprehensiveAuditValidationTest.cs" />
     <Compile Include="Services\IProductSearchCacheTest.cs" />
     <Compile Include="Services\IProductServiceTest.cs" />
     <Compile Include="Services\ISellerServiceTest.cs" />

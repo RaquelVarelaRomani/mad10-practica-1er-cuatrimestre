@@ -167,8 +167,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
         [Transactional]
         public LoginResult LoginWithGoogle(string subject, UserProfileDetails details)
         {
-            if (string.IsNullOrWhiteSpace(subject) || subject.Length > 255)
-                throw new ArgumentException("Google subject is required and must fit in 255 characters.", "subject");
+            if (string.IsNullOrWhiteSpace(subject) || subject.Length > ModelConstants.MaxGoogleSubjectLength)
+                throw new ArgumentException(
+                    string.Format("Google subject is required and must fit in {0} characters.", ModelConstants.MaxGoogleSubjectLength),
+                    "subject");
 
             UserProfile user;
             try
@@ -177,10 +179,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
             }
             catch (InstanceNotFoundException)
             {
-                // Keep the login name within the existing 30-character schema.
+                int suffixLength = ModelConstants.MaxLoginNameLength - ModelConstants.GoogleLoginPrefix.Length;
                 user = new UserProfile
                 {
-                    loginName = "google_" + Guid.NewGuid().ToString("N").Substring(0, 23),
+                    loginName = ModelConstants.GoogleLoginPrefix + Guid.NewGuid().ToString("N").Substring(0, suffixLength),
                     googleSubject = subject, enPassword = "", isExternal = true,
                     firstName = details.FirstName, lastName = details.LastName,
                     email = details.Email, language = details.Language, country = details.Country

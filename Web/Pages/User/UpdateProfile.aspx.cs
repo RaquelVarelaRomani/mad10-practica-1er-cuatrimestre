@@ -43,6 +43,22 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.User
             }
         }
 
+        protected void DdlLanguageSelectedIndexChanged(object sender, EventArgs e)
+        {
+            string selectedLanguage = ddlLanguage.SelectedValue;
+            string selectedCountry = ddlCountry.SelectedValue;
+
+            ddlCountry.DataSource = Countries.GetCountries(selectedLanguage);
+            ddlCountry.DataTextField = "Text";
+            ddlCountry.DataValueField = "Value";
+            ddlCountry.DataBind();
+
+            if (ddlCountry.Items.FindByValue(selectedCountry) != null)
+            {
+                ddlCountry.SelectedValue = selectedCountry;
+            }
+        }
+
         protected void BtnUpdateClick(object sender, EventArgs e)
         {
             if (!EnsureAuthenticated())

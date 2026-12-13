@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PageResource.Title" xml:space="preserve"><value>User registration</value></data>
+  <data name="lclTitle.Text" xml:space="preserve"><value>Create an account</value></data>
+  <data name="lclUserName.Text" xml:space="preserve"><value>Pseudonym</value></data>
+  <data name="rfvUserName.ErrorMessage" xml:space="preserve"><value>Enter a pseudonym.</value></data>
+  <data name="revLoginLength.ErrorMessage" xml:space="preserve"><value>The pseudonym cannot exceed 30 characters.</value></data>
+  <data name="lblLoginError.Text" xml:space="preserve"><value>An account with that pseudonym already exists.</value></data>
+  <data name="lclPassword.Text" xml:space="preserve"><value>Password</value></data>
+  <data name="rfvPassword.ErrorMessage" xml:space="preserve"><value>Enter a password.</value></data>
+  <data name="lclRetypePassword.Text" xml:space="preserve"><value>Repeat password</value></data>
+  <data name="rfvRetypePassword.ErrorMessage" xml:space="preserve"><value>Repeat the password.</value></data>
+  <data name="cvPasswordCheck.ErrorMessage" xml:space="preserve"><value>Passwords do not match.</value></data>
+  <data name="lclFirstname.Text" xml:space="preserve"><value>First name</value></data>
+  <data name="rfvFirstname.ErrorMessage" xml:space="preserve"><value>Enter your first name.</value></data>
+  <data name="revFirstnameLength.ErrorMessage" xml:space="preserve"><value>The first name cannot exceed 30 characters.</value></data>
+  <data name="lclSurname.Text" xml:space="preserve"><value>Last name</value></data>
+  <data name="rfvSurname.ErrorMessage" xml:space="preserve"><value>Enter your last name.</value></data>
+  <data name="revSurnameLength.ErrorMessage" xml:space="preserve"><value>The last name cannot exceed 40 characters.</value></data>
+  <data name="lclEmail.Text" xml:space="preserve"><value>Email address</value></data>
+  <data name="rfvEmail.ErrorMessage" xml:space="preserve"><value>Enter your email address.</value></data>
+  <data name="revEmail.ErrorMessage" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="revEmailLength.ErrorMessage" xml:space="preserve"><value>The email address cannot exceed 60 characters.</value></data>
+  <data name="lclLanguage.Text" xml:space="preserve"><value>Language</value></data>
+  <data name="rfvLanguage.ErrorMessage" xml:space="preserve"><value>Select a language.</value></data>
+  <data name="lclCountry.Text" xml:space="preserve"><value>Country</value></data>
+  <data name="rfvCountry.ErrorMessage" xml:space="preserve"><value>Select a country.</value></data>
+  <data name="btnRegister.Text" xml:space="preserve"><value>Register</value></data>
+  <data name="lclRegistered.Text" xml:space="preserve"><value>Your account has been created successfully and you are now signed in.</value></data>
+</root>
+

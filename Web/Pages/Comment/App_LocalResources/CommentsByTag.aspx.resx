@@ -123,7 +123,7 @@
   <data name="colDate.HeaderText" xml:space="preserve">
     <value>Fecha</value>
   </data>
-  <data name="colPorduct.HeaderText" xml:space="preserve">
+  <data name="colProduct.HeaderText" xml:space="preserve">
     <value>Producto</value>
   </data>
   <data name="colStatus.HeaderText" xml:space="preserve">
@@ -135,7 +135,7 @@
   <data name="gvComments.EmptyDataText" xml:space="preserve">
     <value>No hay comentarios asociados a esta etiqueta</value>
   </data>
-  <data name="lbnInReview" xml:space="preserve">
+  <data name="lblInReview.Text" xml:space="preserve">
     <value>En revisión</value>
   </data>
   <data name="lclNotFound.Text" xml:space="preserve">

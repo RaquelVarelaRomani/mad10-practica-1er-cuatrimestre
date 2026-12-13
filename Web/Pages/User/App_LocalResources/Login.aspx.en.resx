@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PageResource.Title" xml:space="preserve"><value>Sign in</value></data>
+  <data name="lclTitle.Text" xml:space="preserve"><value>Sign in</value></data>
+  <data name="lclLogin.Text" xml:space="preserve"><value>Pseudonym</value></data>
+  <data name="rfvLogin.ErrorMessage" xml:space="preserve"><value>Enter your pseudonym.</value></data>
+  <data name="revLoginLength.ErrorMessage" xml:space="preserve"><value>The pseudonym cannot exceed 30 characters.</value></data>
+  <data name="lblLoginError.Text" xml:space="preserve"><value>No account exists with that pseudonym.</value></data>
+  <data name="lclPassword.Text" xml:space="preserve"><value>Password</value></data>
+  <data name="rfvPassword.ErrorMessage" xml:space="preserve"><value>Enter your password.</value></data>
+  <data name="lblPasswordError.Text" xml:space="preserve"><value>The password is incorrect.</value></data>
+  <data name="cbRememberPassword.Text" xml:space="preserve"><value>Remember password</value></data>
+  <data name="btnLogin.Text" xml:space="preserve"><value>Sign in</value></data>
+  <data name="lnkRegister.Text" xml:space="preserve"><value>Don't have an account? Register</value></data>
+  <data name="btnGoogleLogin.Text" xml:space="preserve"><value>Continue with Google</value></data>
+  <data name="GoogleError.cancelled" xml:space="preserve"><value>You cancelled Google sign-in. You can try again.</value></data>
+  <data name="GoogleError.expired" xml:space="preserve"><value>The Google sign-in request expired or is invalid. Please try again.</value></data>
+  <data name="GoogleError.failed" xml:space="preserve"><value>Could not sign in with Google. Please try again.</value></data>
+  <data name="GoogleError.unavailable" xml:space="preserve"><value>Google sign-in is not available right now.</value></data>
+</root>
+

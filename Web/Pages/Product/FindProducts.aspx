@@ -18,9 +18,12 @@
                 </div>
                 <p class="form-text mb-0"><asp:Localize ID="lclHint" runat="server" meta:resourcekey="lclHint" /></p>
                 <asp:RequiredFieldValidator ID="rfvKeyword" runat="server" ControlToValidate="txtKeyword"
-                    ValidationGroup="Search" Display="None" />
+                    ValidationGroup="Search" CssClass="text-danger small d-block mt-2" Display="Dynamic"
+                    meta:resourcekey="rfvKeyword" />
                 <asp:RegularExpressionValidator ID="revKeyword" runat="server" ControlToValidate="txtKeyword"
-                    ValidationExpression="\S{1,150}" ValidationGroup="Search" Display="None" />
+                    ValidationExpression="\S{1,150}" ValidationGroup="Search"
+                    CssClass="text-danger small d-block mt-2" Display="Dynamic"
+                    meta:resourcekey="revKeyword" />
             </div>
         </asp:Panel>
 

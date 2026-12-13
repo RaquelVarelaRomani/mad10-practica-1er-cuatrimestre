@@ -1,5 +1,4 @@
-﻿
-using Es.Udc.DotNet.PracticaMAD.Model;
+﻿using Es.Udc.DotNet.PracticaMAD.Model;
 using Es.Udc.DotNet.PracticaMAD.Model.ProductDao;
 using Es.Udc.DotNet.PracticaMAD.Model.CategoryDao;
 using Es.Udc.DotNet.PracticaMAD.Model.UserProfileDao;
@@ -18,69 +17,73 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         public TestContext TestContext { get; set; }
 
         private TransactionScope transaction;
-        private static IKernel kernel;
-        private static IProductService productService;
-        private static IProductDao productDao;
-        private static ICategoryDao categoryDao;
-        private static IUserProfileDao userProfileDao;
+        private IKernel kernel;
+        private IProductService productService;
+        private IProductDao productDao;
+        private ICategoryDao categoryDao;
+        private IUserProfileDao userProfileDao;
 
-        private static UserProfile seller;
-        private static Category category;
-        private static Product product1;
-        private static Product product2;
-
-        private const string login = "sellerTest";
         private const string password = "password";
         private const string firstName = "Vendedor";
         private const string lastName = "Prueba";
-        private const string email = "seller@udc.es";
         private const string language = "es";
         private const string country = "ES";
 
-        private static void CreateSeller()
+        private static string UniqueToken(string prefix)
         {
-            seller = new UserProfile();
-            seller.loginName = login;
-            seller.enPassword = password;
-            seller.firstName = firstName;
-            seller.lastName = lastName;
-            seller.email = email;
-            seller.language = language;
-            seller.country = country;
-            seller.isExternal = false;
+            return prefix + "_" + Guid.NewGuid().ToString("N").Substring(0, 10);
+        }
+
+        private UserProfile CreateSeller(string loginPrefix)
+        {
+            string uniqueLogin = UniqueToken(loginPrefix);
+
+            UserProfile seller = new UserProfile
+            {
+                loginName = uniqueLogin,
+                enPassword = password,
+                firstName = firstName,
+                lastName = lastName,
+                email = uniqueLogin + "@udc.es",
+                language = language,
+                country = country,
+                isExternal = false
+            };
 
             userProfileDao.Create(seller);
+            return seller;
         }
 
-        private static void CreateCategory()
+        private Category CreateCategory(string categoryPrefix)
         {
-            category = new Category();
-            category.categoryName = "Electronica";
+            Category category = new Category
+            {
+                categoryName = UniqueToken(categoryPrefix)
+            };
+
             categoryDao.Create(category);
+            return category;
         }
 
-        private static void CreateProducts()
+        private Product CreateProduct(UserProfile seller, Category category, string productName, DateTime? creationDate = null)
         {
-            product1 = new Product();
-            product1.productName = "iPhone 13";
-            product1.creationDate = DateTime.Now;
-            product1.description = "Telefono movil";
-            product1.categoryId = category.categoryId;
-            product1.sellerId = seller.usrId;
-            productDao.Create(product1);
+            Product product = new Product
+            {
+                productName = productName,
+                creationDate = creationDate ?? DateTime.Now,
+                description = "Descripcion de " + productName,
+                categoryId = category.categoryId,
+                sellerId = seller.usrId
+            };
 
-            product2 = new Product();
-            product2.productName = "iPhone 15";
-            product2.creationDate = DateTime.Now;
-            product2.description = "Telefono movil nuevo";
-            product2.categoryId = category.categoryId;
-            product2.sellerId = seller.usrId;
-            productDao.Create(product2);
+            productDao.Create(product);
+            return product;
         }
 
-        [ClassInitialize]
-        public static void MyClassInitialize(TestContext testContext)
+        [TestInitialize]
+        public void MyTestInitialize()
         {
+            transaction = new TransactionScope();
             kernel = TestManager.ConfigureNInjectKernel();
             productService = kernel.Get<IProductService>();
             productDao = kernel.Get<IProductDao>();
@@ -88,41 +91,55 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             userProfileDao = kernel.Get<IUserProfileDao>();
         }
 
-        [ClassCleanup]
-        public static void MyClassCleanup()
-        {
-            TestManager.ClearNInjectKernel(kernel);
-        }
-
-        [TestInitialize]
-        public void MyTestInitialize()
-        {
-            transaction = new TransactionScope();
-            CreateSeller();
-            CreateCategory();
-            CreateProducts();
-        }
-
         [TestCleanup]
         public void MyTestCleanup()
         {
-            transaction.Dispose();
+            try
+            {
+                if (kernel != null)
+                {
+                    TestManager.ClearNInjectKernel(kernel);
+                }
+            }
+            finally
+            {
+                if (transaction != null)
+                {
+                    transaction.Dispose();
+                }
+            }
         }
 
         [TestMethod]
         public void FindProductByNameTest()
         {
-            Block<ProductVO> result = productService.FindProductByName("iPhone", 0, 10);
+            UserProfile seller = CreateSeller("prodSeller1");
+            Category category = CreateCategory("CatFindName");
+            string brand = UniqueToken("PhoneModel");
+            string name1 = brand + " 13";
+            string name2 = brand + " 15";
+
+            CreateProduct(seller, category, name1);
+            CreateProduct(seller, category, name2);
+
+            Block<ProductVO> result = productService.FindProductByName(brand, 0, 10);
 
             Assert.AreEqual(2, result.Items.Count);
-            Assert.IsTrue(result.Items.Any(p => p.Name == "iPhone 13"));
-            Assert.IsTrue(result.Items.Any(p => p.Name == "iPhone 15"));
+            Assert.IsTrue(result.Items.Any(p => p.Name == name1));
+            Assert.IsTrue(result.Items.Any(p => p.Name == name2));
         }
 
         [TestMethod]
         public void FindProductByNameIgnoreCaseTest()
         {
-            Block<ProductVO> result = productService.FindProductByName("IPHONE", 0, 10);
+            UserProfile seller = CreateSeller("prodSeller2");
+            Category category = CreateCategory("CatIgnoreCase");
+            string brand = UniqueToken("CaseBrand");
+
+            CreateProduct(seller, category, brand.ToLowerInvariant() + " Alpha");
+            CreateProduct(seller, category, brand.ToLowerInvariant() + " Beta");
+
+            Block<ProductVO> result = productService.FindProductByName(brand.ToUpperInvariant(), 0, 10);
 
             Assert.AreEqual(2, result.Items.Count);
         }
@@ -130,16 +147,26 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         [TestMethod]
         public void FindProductByNamePartialMatchTest()
         {
-            Block<ProductVO> result = productService.FindProductByName("hone 13", 0, 10);
+            UserProfile seller = CreateSeller("prodSeller3");
+            Category category = CreateCategory("CatPartial");
+            string token = UniqueToken("PartialItem");
+            string fullName = "Prefijo" + token + "Sufijo";
+
+            CreateProduct(seller, category, fullName);
+            CreateProduct(seller, category, "OtroProductoDistinto_" + UniqueToken("Other"));
+
+            Block<ProductVO> result = productService.FindProductByName(token, 0, 10);
 
             Assert.AreEqual(1, result.Items.Count);
-            Assert.AreEqual("iPhone 13", result.Items.First().Name);
+            Assert.AreEqual(fullName, result.Items.First().Name);
         }
 
         [TestMethod]
         public void FindProductByNameNotFoundTest()
         {
-            Block<ProductVO> result = productService.FindProductByName("ProductoInexistenteXYZ", 0, 10);
+            string nonExistentTerm = UniqueToken("InexistenteXYZ");
+
+            Block<ProductVO> result = productService.FindProductByName(nonExistentTerm, 0, 10);
 
             Assert.AreEqual(0, result.Items.Count);
             Assert.IsFalse(result.ExistsMoreItems);
@@ -148,8 +175,15 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         [TestMethod]
         public void FindProductByNamePaginationTest()
         {
-            Block<ProductVO> result1 = productService.FindProductByName("iPhone", 0, 1);
-            Block<ProductVO> result2 = productService.FindProductByName("iPhone", 1, 1);
+            UserProfile seller = CreateSeller("prodSeller4");
+            Category category = CreateCategory("CatPaging");
+            string brand = UniqueToken("PagedItem");
+
+            CreateProduct(seller, category, brand + " Uno", new DateTime(2026, 10, 10, 10, 0, 0));
+            CreateProduct(seller, category, brand + " Dos", new DateTime(2026, 10, 11, 10, 0, 0));
+
+            Block<ProductVO> result1 = productService.FindProductByName(brand, 0, 1);
+            Block<ProductVO> result2 = productService.FindProductByName(brand, 1, 1);
 
             Assert.AreEqual(1, result1.Items.Count);
             Assert.IsTrue(result1.ExistsMoreItems);
@@ -161,16 +195,21 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         [TestMethod]
         public void FindProductByNameDetailsTest()
         {
-            Block<ProductVO> result = productService.FindProductByName("iPhone 13", 0, 10);
+            UserProfile seller = CreateSeller("prodSeller5");
+            Category category = CreateCategory("CatDetails");
+            string exactToken = UniqueToken("DetalleUnico");
+            Product product = CreateProduct(seller, category, exactToken, new DateTime(2026, 10, 12, 9, 30, 0));
+
+            Block<ProductVO> result = productService.FindProductByName(exactToken, 0, 10);
 
             Assert.AreEqual(1, result.Items.Count);
 
             ProductVO details = result.Items.First();
 
-            Assert.AreEqual(product1.productId, details.ProductId);
-            Assert.AreEqual(product1.productName, details.Name);
+            Assert.AreEqual(product.productId, details.ProductId);
+            Assert.AreEqual(product.productName, details.Name);
             Assert.AreEqual(category.categoryName, details.CategoryName);
-            Assert.AreEqual(product1.creationDate, details.CreationDate);
+            Assert.AreEqual(product.creationDate, details.CreationDate);
             Assert.AreEqual(seller.usrId, details.SellerId);
             Assert.AreEqual(seller.loginName, details.SellerName);
         }
@@ -178,13 +217,20 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         [TestMethod]
         public void FindProductByIdTest()
         {
-            ProductVO result = productService.FindProductById(
-                product1.productId);
+            UserProfile seller = CreateSeller("prodSeller6");
+            Category category = CreateCategory("CatById");
+            Product product = CreateProduct(
+                seller,
+                category,
+                UniqueToken("ProductoPorId"),
+                new DateTime(2026, 10, 15, 11, 0, 0));
 
-            Assert.AreEqual(product1.productId, result.ProductId);
-            Assert.AreEqual(product1.productName, result.Name);
+            ProductVO result = productService.FindProductById(product.productId);
+
+            Assert.AreEqual(product.productId, result.ProductId);
+            Assert.AreEqual(product.productName, result.Name);
             Assert.AreEqual(category.categoryName, result.CategoryName);
-            Assert.AreEqual(product1.creationDate, result.CreationDate);
+            Assert.AreEqual(product.creationDate, result.CreationDate);
             Assert.AreEqual(seller.usrId, result.SellerId);
             Assert.AreEqual(seller.loginName, result.SellerName);
         }

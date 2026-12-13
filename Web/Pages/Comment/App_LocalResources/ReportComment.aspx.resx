@@ -126,6 +126,9 @@
   <data name="errInvalidReason" xml:space="preserve">
     <value>El motivo debe contener entre 1 y 255 caracteres</value>
   </data>
+  <data name="errOwnComment" xml:space="preserve">
+    <value>No puedes reportar tu propio comentario</value>
+  </data>
   <data name="lclAuthor.Text" xml:space="preserve">
     <value>Autor:</value>
   </data>

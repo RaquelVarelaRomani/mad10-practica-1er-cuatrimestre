@@ -1,4 +1,4 @@
-/* 
+﻿/* 
  * SQL Server Script - PracticaMAD
  * 
  * Script de creacion de tablas e insercion de datos iniciales.
@@ -171,6 +171,7 @@ CREATE TABLE SellerRating (
 	CONSTRAINT [FK_SellerRating_Seller] FOREIGN KEY (sellerId) REFERENCES UserProfile(usrId),
 	CONSTRAINT [FK_SellerRating_Product] FOREIGN KEY (productId) REFERENCES Product(productId),
 	CONSTRAINT [FK_SellerRating_Buyer] FOREIGN KEY (buyerUserId) REFERENCES UserProfile(usrId),
+	CONSTRAINT [UQ_SellerRating_Seller_Product_Buyer] UNIQUE (sellerId, productId, buyerUserId),
 	CONSTRAINT [CK_SellerRating_Score] CHECK (score >= 1 AND score <= 5),
 	CONSTRAINT [CK_SellerRating_NotSelf] CHECK (sellerId <> buyerUserId)
 )
@@ -212,7 +213,7 @@ GO
 
 
 /* 1. Usuarios iniciales (vendedores y compradores) */
-/* Contrase�a inicial de todos los usuarios: password */
+/* Contraseña inicial de todos los usuarios: password */
 /* Hash SHA-256 codificado en Base64 */
 
 INSERT INTO UserProfile

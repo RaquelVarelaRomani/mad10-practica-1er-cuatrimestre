@@ -443,7 +443,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             categoryDao.Create(category);
             Product newProduct = new Product
             {
-                productName = "Producto de prueba",
+                productName = UniqueName("ProductoPrueba"),
                 creationDate = DateTime.Now,
                 description = "Producto para pruebas de integracion",
                 image = "test.png",

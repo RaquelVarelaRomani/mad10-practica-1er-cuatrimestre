@@ -1,4 +1,6 @@
+using Es.Udc.DotNet.PracticaMAD.Model;
 using Es.Udc.DotNet.PracticaMAD.Model.SERVICES;
+using Es.Udc.DotNet.PracticaMAD.Web.HTTP.Util;
 using Google.Apis.Auth;
 using Google.Apis.Auth.OAuth2.Responses;
 using Newtonsoft.Json;
@@ -13,7 +15,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Security
     {
         private static readonly HttpClient Client = new HttpClient(
             new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false })
-            { Timeout = TimeSpan.FromSeconds(15) };
+            { Timeout = TimeSpan.FromSeconds(WebConstants.OAuthHttpTimeoutSeconds) };
 
         public async Task<GoogleJsonWebSignature.Payload> AuthenticateAsync(string code,
             GoogleLoginState request, GoogleOAuthConfiguration configuration)
@@ -43,19 +45,23 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Security
         {
             if (payload == null || string.IsNullOrEmpty(expectedNonce) ||
                 !string.Equals(payload.Nonce, expectedNonce, StringComparison.Ordinal) ||
-                string.IsNullOrWhiteSpace(payload.Subject) || payload.Subject.Length > 255 ||
-                !payload.EmailVerified || string.IsNullOrWhiteSpace(payload.Email) || payload.Email.Length > 60)
+                string.IsNullOrWhiteSpace(payload.Subject) || payload.Subject.Length > ModelConstants.MaxGoogleSubjectLength ||
+                !payload.EmailVerified || string.IsNullOrWhiteSpace(payload.Email) || payload.Email.Length > ModelConstants.MaxEmailLength)
                 throw new InvalidJwtException("La identidad de Google no es válida para esta solicitud.");
         }
 
         public static UserProfileDetails GetProfileDetails(GoogleJsonWebSignature.Payload payload)
         {
-            string language = (payload.Locale ?? "es").Split('-', '_')[0].ToLowerInvariant();
-            if (language != "es" && language != "gl" && language != "en") language = "es";
+            string language = (payload.Locale ?? ModelConstants.DefaultLanguage).Split('-', '_')[0].ToLowerInvariant();
+            if (language != "es" && language != "gl" && language != "en") language = ModelConstants.DefaultLanguage;
             string firstName = payload.GivenName;
             if (string.IsNullOrWhiteSpace(firstName)) firstName = payload.Email.Split('@')[0];
-            return new UserProfileDetails(Truncate(firstName, 30), Truncate(payload.FamilyName ?? "", 40),
-                payload.Email, language, "ES");
+            return new UserProfileDetails(
+                Truncate(firstName, ModelConstants.MaxFirstNameLength),
+                Truncate(payload.FamilyName ?? "", ModelConstants.MaxLastNameLength),
+                payload.Email,
+                language,
+                ModelConstants.DefaultCountry);
         }
 
         private static string Truncate(string value, int maximum)

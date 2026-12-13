@@ -55,7 +55,7 @@
                                 meta:resourcekey="lclSeller" />
                         </span>
                         <span class="fw-semibold">
-                            <asp:Literal ID="litSellerName" runat="server" Mode="Encode" />
+                            <asp:HyperLink ID="lnkSellerName" runat="server" />
                         </span>
                     </div>
 

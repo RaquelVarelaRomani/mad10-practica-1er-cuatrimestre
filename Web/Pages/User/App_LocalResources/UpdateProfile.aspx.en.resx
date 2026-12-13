@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PageResource.Title" xml:space="preserve"><value>Edit profile</value></data>
+  <data name="lclTitle.Text" xml:space="preserve"><value>Edit profile</value></data>
+  <data name="lclUpdated.Text" xml:space="preserve"><value>Your profile information has been updated successfully.</value></data>
+  <data name="lclFirstname.Text" xml:space="preserve"><value>First name</value></data>
+  <data name="rfvFirstname.ErrorMessage" xml:space="preserve"><value>Enter your first name.</value></data>
+  <data name="revFirstnameLength.ErrorMessage" xml:space="preserve"><value>The first name cannot exceed 30 characters.</value></data>
+  <data name="lclSurname.Text" xml:space="preserve"><value>Last name</value></data>
+  <data name="rfvSurname.ErrorMessage" xml:space="preserve"><value>Enter your last name.</value></data>
+  <data name="revSurnameLength.ErrorMessage" xml:space="preserve"><value>The last name cannot exceed 40 characters.</value></data>
+  <data name="lclEmail.Text" xml:space="preserve"><value>Email address</value></data>
+  <data name="rfvEmail.ErrorMessage" xml:space="preserve"><value>Enter your email address.</value></data>
+  <data name="revEmail.ErrorMessage" xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="revEmailLength.ErrorMessage" xml:space="preserve"><value>The email address cannot exceed 60 characters.</value></data>
+  <data name="lclLanguage.Text" xml:space="preserve"><value>Language</value></data>
+  <data name="rfvLanguage.ErrorMessage" xml:space="preserve"><value>Select a language.</value></data>
+  <data name="lclCountry.Text" xml:space="preserve"><value>Country</value></data>
+  <data name="rfvCountry.ErrorMessage" xml:space="preserve"><value>Select a country.</value></data>
+  <data name="btnUpdate.Text" xml:space="preserve"><value>Save changes</value></data>
+  <data name="lnkCancel.Text" xml:space="preserve"><value>Cancel</value></data>
+  <data name="lnkChangePassword.Text" xml:space="preserve"><value>Change password</value></data>
+</root>
+

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="lclKeyword.Text" xml:space="preserve"><value>Keyword</value></data>
+  <data name="btnSearch.Text" xml:space="preserve"><value>Search</value></data>
+  <data name="lclHint.Text" xml:space="preserve"><value>Enter a single keyword contained in the product name.</value></data>
+  <data name="colName.HeaderText" xml:space="preserve"><value>Name</value></data>
+  <data name="colCategory.HeaderText" xml:space="preserve"><value>Category</value></data>
+  <data name="colDate.HeaderText" xml:space="preserve"><value>Listing date</value></data>
+  <data name="colSeller.HeaderText" xml:space="preserve"><value>Seller</value></data>
+  <data name="lnkPrevious.Text" xml:space="preserve"><value>Previous</value></data>
+  <data name="lnkNext.Text" xml:space="preserve"><value>Next</value></data>
+  <data name="colComments.HeaderText" xml:space="preserve"><value>Comments</value></data>
+  <data name="lnkViewComments.Text" xml:space="preserve"><value>View comments</value></data>
+  <data name="PageResource.Title" xml:space="preserve"><value>Product catalog</value></data>
+  <data name="lclTitle.Text" xml:space="preserve"><value>Product catalog</value></data>
+  <data name="productList.EmptyDataText" xml:space="preserve"><value>No products were found</value></data>
+  <data name="lnkClearSearch.Text" xml:space="preserve"><value>Clear search</value></data>
+  <data name="lnkAddComment.Text" xml:space="preserve"><value>Add comment</value></data>
+  <data name="colTags.HeaderText" xml:space="preserve"><value>Tags</value></data>
+  <data name="lnkViewTags.Text" xml:space="preserve"><value>View tags</value></data>
+  <data name="rfvKeyword.ErrorMessage" xml:space="preserve"><value>Enter a keyword to search.</value></data>
+  <data name="revKeyword.ErrorMessage" xml:space="preserve"><value>Enter a single keyword without spaces (maximum 150 characters).</value></data>
+</root>
+

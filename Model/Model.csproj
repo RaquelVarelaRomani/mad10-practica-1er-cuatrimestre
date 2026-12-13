@@ -152,6 +152,7 @@
     <Compile Include="SERVICES\TagService\TagService.cs" />
     <Compile Include="SERVICES\TagService\TagVO.cs" />
     <Compile Include="Domain\EntitiesCustom.cs" />
+    <Compile Include="ModelConstants.cs" />
     <Compile Include="PracticaMADModelEntitiesExtensions.cs" />
     <Compile Include="PracticaMADModel.Context.cs">
       <AutoGen>True</AutoGen>

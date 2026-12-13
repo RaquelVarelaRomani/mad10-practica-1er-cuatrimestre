@@ -2,6 +2,7 @@ using System;
 using System.Security.Cryptography;
 using System.Text;
 using System.Web;
+using Es.Udc.DotNet.PracticaMAD.Web.HTTP.Util;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Security
 {
@@ -39,7 +40,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.HTTP.Security
         {
             return !string.IsNullOrEmpty(returnedState) &&
                 string.Equals(State, returnedState, StringComparison.Ordinal) &&
-                utcNow >= CreatedUtc && utcNow - CreatedUtc <= TimeSpan.FromMinutes(10);
+                utcNow >= CreatedUtc && utcNow - CreatedUtc <= TimeSpan.FromMinutes(WebConstants.OAuthStateExpirationMinutes);
         }
 
         public string GetAuthorizationUrl(GoogleOAuthConfiguration configuration)

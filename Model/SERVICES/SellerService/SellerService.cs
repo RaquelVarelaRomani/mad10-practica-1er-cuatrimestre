@@ -12,10 +12,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
 {
     public class SellerService : ISellerService
     {
-        private const int MinScore = 1;
-        private const int MaxScore = 5;
-        private const int MaxCommentLength = 1000;
-
         [Inject]
         public ISellerRatingDao SellerRatingDao { private get; set; }
 
@@ -41,7 +37,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
                 throw new SelfRatingException(buyerUserId);
             }
 
-            if (score < MinScore || score > MaxScore)
+            if (score < ModelConstants.MinSellerRatingScore || score > ModelConstants.MaxSellerRatingScore)
             {
                 throw new InvalidRatingScoreException(score);
             }
@@ -50,10 +46,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
                 ? null
                 : comment.Trim();
 
-            if (normalizedComment != null && normalizedComment.Length > MaxCommentLength)
+            if (normalizedComment != null && normalizedComment.Length > ModelConstants.MaxSellerRatingCommentLength)
             {
                 throw new ArgumentException(
-                    "El comentario justificativo no puede superar los 1000 caracteres.",
+                    string.Format("El comentario justificativo no puede superar los {0} caracteres.", ModelConstants.MaxSellerRatingCommentLength),
                     "comment");
             }
 

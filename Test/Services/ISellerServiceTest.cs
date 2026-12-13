@@ -22,12 +22,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         private const long NON_EXISTENT_RATING_ID = -1;
         private const string NON_EXISTENT_LOGIN = "seudonimo_inexistente_xyz";
 
-        private static IKernel kernel;
-        private static ISellerService sellerService;
-        private static ISellerRatingDao sellerRatingDao;
-        private static IProductDao productDao;
-        private static ICategoryDao categoryDao;
-        private static IUserProfileDao userProfileDao;
+        private IKernel kernel;
+        private ISellerService sellerService;
+        private ISellerRatingDao sellerRatingDao;
+        private IProductDao productDao;
+        private ICategoryDao categoryDao;
+        private IUserProfileDao userProfileDao;
 
         private TransactionScope transaction;
 
@@ -35,9 +35,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
 
         #region Additional test attributes
 
-        [ClassInitialize]
-        public static void MyClassInitialize(TestContext testContext)
+        [TestInitialize]
+        public void MyTestInitialize()
         {
+            transaction = new TransactionScope();
             kernel = TestManager.ConfigureNInjectKernel();
 
             sellerService = kernel.Get<ISellerService>();
@@ -47,29 +48,30 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             userProfileDao = kernel.Get<IUserProfileDao>();
         }
 
-        [ClassCleanup]
-        public static void MyClassCleanup()
-        {
-            TestManager.ClearNInjectKernel(kernel);
-        }
-
-        [TestInitialize]
-        public void MyTestInitialize()
-        {
-            transaction = new TransactionScope();
-        }
-
         [TestCleanup]
         public void MyTestCleanup()
         {
-            transaction.Dispose();
+            try
+            {
+                if (kernel != null)
+                {
+                    TestManager.ClearNInjectKernel(kernel);
+                }
+            }
+            finally
+            {
+                if (transaction != null)
+                {
+                    transaction.Dispose();
+                }
+            }
         }
 
         #endregion
 
         #region Helper methods
 
-        private static UserProfile CreateUser(string loginPrefix)
+        private UserProfile CreateUser(string loginPrefix)
         {
             string uniqueLogin = loginPrefix + "_" + Guid.NewGuid().ToString("N").Substring(0, 8);
 
@@ -89,7 +91,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             return user;
         }
 
-        private static Category CreateCategory()
+        private Category CreateCategory()
         {
             Category category = new Category
             {
@@ -100,13 +102,14 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             return category;
         }
 
-        private static Product CreateProduct(UserProfile seller, Category category, string productName)
+        private Product CreateProduct(UserProfile seller, Category category, string productName)
         {
+            string uniqueProductName = productName + "_" + Guid.NewGuid().ToString("N").Substring(0, 6);
             Product product = new Product
             {
-                productName = productName,
+                productName = uniqueProductName,
                 creationDate = new DateTime(2026, 10, 15, 9, 0, 0),
-                description = "Descripcion de " + productName,
+                description = "Descripcion de " + uniqueProductName,
                 image = null,
                 categoryId = category.categoryId,
                 sellerId = seller.usrId
@@ -279,7 +282,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             Category category = CreateCategory();
             Product product = CreateProduct(seller, category, "Impresora Laser");
 
-            string tooLongComment = new string('x', 1001);
+            string tooLongComment = new string('x', ModelConstants.MaxSellerRatingCommentLength + 1);
             sellerService.RateSeller(buyer.usrId, product.productId, 3, tooLongComment);
         }
 
@@ -334,7 +337,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         [ExpectedException(typeof(InstanceNotFoundException))]
         public void GetSellerRatingSummaryNonExistentSellerTest()
         {
-            sellerService.GetSellerRatingSummary(NON_EXISTENT_LOGIN);
+            sellerService.GetSellerRatingSummary(NON_EXISTENT_LOGIN + "_" + Guid.NewGuid().ToString("N").Substring(0, 6));
         }
 
         [TestMethod]
@@ -493,7 +496,7 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         [ExpectedException(typeof(InstanceNotFoundException))]
         public void FindSellerRatingsNonExistentSellerTest()
         {
-            sellerService.FindSellerRatings(NON_EXISTENT_LOGIN, 0, 10);
+            sellerService.FindSellerRatings(NON_EXISTENT_LOGIN + "_" + Guid.NewGuid().ToString("N").Substring(0, 6), 0, 10);
         }
 
         [TestMethod]
