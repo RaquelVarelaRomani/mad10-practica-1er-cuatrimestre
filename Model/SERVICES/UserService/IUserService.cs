@@ -84,23 +84,14 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
             string oldPassword, string newPassword);
 
         /// <summary>
-        /// Registers an external user.
+        /// Inicia sesión con una cuenta externa
         /// </summary>
-        /// <param name="login">Name of the login.</param>
-        /// <param name="details">The details.</param>
-        /// <exception cref="DuplicateInstanceException"/>
-        long RegisterExternalUser(string login, UserProfileDetails details);
-
-        /// <summary>
-        /// Logins the specified external login name.
-        /// </summary>
-        /// <param name="loginName">Name of the login.</param>
+        /// <param name="loginName">Login.</param>
         /// <exception cref="InstanceNotFoundException"/>
         LoginResult LoginExternal(string loginName);
 
         /// <summary>
-        /// Signs in or creates a Google account using a subject verified by the web layer.
-        /// Accounts are never linked by email or by a user-supplied login name.
+        /// Crea una cuenta con Google
         /// </summary>
         [Transactional]
         LoginResult LoginWithGoogle(string subject, UserProfileDetails details);

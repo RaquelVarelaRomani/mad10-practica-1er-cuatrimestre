@@ -78,7 +78,6 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.User
 
         private void RedirectAfterLogin()
         {
-            // Forms authentication validates ReturnUrl and otherwise uses defaultUrl.
             string url = FormsAuthentication.GetRedirectUrl(
                 txtLogin.Text.Trim(), cbRememberPassword.Checked);
 

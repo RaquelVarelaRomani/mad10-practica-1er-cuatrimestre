@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<appSettings>
-  <add key="OAuth.Google.ClientId" value="" />
-  <add key="OAuth.Google.ClientSecret" value="" />
-  <add key="OAuth.Google.RedirectUri" value="https://localhost:44382/Pages/User/GoogleCallback.aspx" />
-</appSettings>
-

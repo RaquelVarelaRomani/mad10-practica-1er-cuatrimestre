@@ -61,14 +61,23 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
             );
         }
 
-        private long RegisterNewExternalUser(string externalLogin, string emailAddress = null)
+        private long CreateExternalUser(string externalLogin)
         {
-            string effectiveEmail = emailAddress ?? externalLogin;
+            var user = new UserProfile
+            {
+                loginName = externalLogin,
+                enPassword = "",
+                firstName = firstName,
+                lastName = lastName,
+                email = externalLogin,
+                language = language,
+                country = country,
+                isExternal = true,
+                googleSubject = UniqueSubject("external")
+            };
 
-            return userService.RegisterExternalUser(
-                externalLogin,
-                new UserProfileDetails(firstName, lastName, effectiveEmail, language, country)
-            );
+            userProfileDao.Create(user);
+            return user.usrId;
         }
 
         [TestInitialize]
@@ -404,39 +413,10 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         }
 
         [TestMethod]
-        public void RegisterExternalUserTest()
-        {
-            string externalLogin = UniqueLogin("extReg") + "@udc.es";
-            long userId = RegisterNewExternalUser(externalLogin);
-
-            UserProfile user = userProfileDao.Find(userId);
-
-            Assert.AreEqual(userId, user.usrId);
-            Assert.AreEqual(externalLogin, user.loginName);
-            Assert.AreEqual("", user.enPassword);
-            Assert.AreEqual(firstName, user.firstName);
-            Assert.AreEqual(lastName, user.lastName);
-            Assert.AreEqual(externalLogin, user.email);
-            Assert.AreEqual(language, user.language);
-            Assert.AreEqual(country, user.country);
-            Assert.IsTrue(user.isExternal);
-        }
-
-        [TestMethod]
-        [ExpectedException(typeof(DuplicateInstanceException))]
-        public void RegisterDuplicatedExternalUserTest()
-        {
-            string externalLogin = UniqueLogin("extDup") + "@udc.es";
-
-            RegisterNewExternalUser(externalLogin);
-            RegisterNewExternalUser(externalLogin);
-        }
-
-        [TestMethod]
         public void LoginExternalTest()
         {
             string externalLogin = UniqueLogin("extLogin") + "@udc.es";
-            long userId = RegisterNewExternalUser(externalLogin);
+            long userId = CreateExternalUser(externalLogin);
 
             var expected = new LoginResult(userId, firstName, null, externalLogin);
             var actual = userService.LoginExternal(externalLogin);
