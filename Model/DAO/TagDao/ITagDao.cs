@@ -35,6 +35,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.TagDao
         /// <returns>Lista de las etiquetas mas utilizadas.</returns>
         /// <exception cref="System.ArgumentOutOfRangeException"/>
         List<Tag> GetMostUsedTags(int startIndex, int count);
+
+        /// <summary>
+        /// Obtiene las etiquetas asociadas a los comentarios de un producto.
+        /// </summary>
+        List<Tag> FindByProductId(long productId);
     }
 }
 

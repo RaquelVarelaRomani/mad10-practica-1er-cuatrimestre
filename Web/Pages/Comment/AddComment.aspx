@@ -80,6 +80,47 @@
                             CssClass="text-danger small" Display="Dynamic"
                             meta:resourcekey="revCommentLength" />
                     </div>
+                    
+                    <div class="col-12">
+                        <h2 class="h5 fw-bold mt-3">
+                            <asp:Localize ID="lclTags" runat="server"
+                                meta:resourcekey="lclTags" />
+                        </h2>
+
+                        <p class="form-text">
+                            <asp:Localize ID="lclExistingTags" runat="server"
+                                meta:resourcekey="lclExistingTags" />
+                        </p>
+
+                        <div class="border rounded-3 p-3"
+                            style="max-height: 200px; overflow-y: auto;">
+
+                            <asp:CheckBoxList ID="cblTags" runat="server"
+                                RepeatColumns="3"
+                                RepeatDirection="Horizontal"
+                                CssClass="w-100" />
+
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+
+                        <asp:Label ID="lclNewTags" runat="server"
+                            AssociatedControlID="txtNewTags"
+                            CssClass="form-label fw-semibold"
+                            meta:resourcekey="lclNewTags" />
+
+                        <asp:TextBox ID="txtNewTags" runat="server"
+                            CssClass="form-control"
+                            TextMode="MultiLine"
+                            Rows="3" />
+
+                        <p class="form-text mb-0">
+                            <asp:Localize ID="lclNewTagsHint" runat="server"
+                                meta:resourcekey="lclNewTagsHint" />
+                        </p>
+
+                    </div>
 
                     <div class="col-12 mt-4 d-flex flex-wrap gap-2">
                         <asp:Button ID="btnAddComment" runat="server"

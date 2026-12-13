@@ -1,5 +1,6 @@
 using System;
 using System.Transactions;
+using System.Linq;
 using Es.Udc.DotNet.ModelUtil.Exceptions;
 using Es.Udc.DotNet.PracticaMAD.Model;
 using Es.Udc.DotNet.PracticaMAD.Model.CategoryDao;
@@ -500,6 +501,63 @@ namespace Es.Udc.DotNet.PracticaMAD.Test
         public void FindSellerRatingByIdNonExistentTest()
         {
             sellerService.FindSellerRatingById(NON_EXISTENT_RATING_ID);
+        }
+
+        [TestMethod]
+        public void FindAllSellersReturnsOnlySellersTest()
+        {
+            UserProfile seller1 = CreateUser("vendedor1");
+            UserProfile seller2 = CreateUser("vendedor2");
+            UserProfile buyer = CreateUser("comprador");
+
+            Category category = CreateCategory();
+
+            CreateProduct(seller1, category, "Portatil");
+            CreateProduct(seller2, category, "Monitor");
+
+            var result = sellerService.FindAllSellers();
+
+            Assert.IsTrue(result.Contains(seller1.loginName));
+            Assert.IsTrue(result.Contains(seller2.loginName));
+            Assert.IsFalse(result.Contains(buyer.loginName));
+        }
+
+        [TestMethod]
+        public void FindAllSellersWithoutDuplicatesTest()
+        {
+            UserProfile seller = CreateUser("vendedor");
+            Category category = CreateCategory();
+
+            CreateProduct(seller, category, "Portatil");
+            CreateProduct(seller, category, "Monitor");
+            CreateProduct(seller, category, "Teclado");
+
+            var result = sellerService.FindAllSellers();
+
+            Assert.AreEqual(1,
+                result.Count(s => s == seller.loginName));
+        }
+
+        [TestMethod]
+        public void FindAllSellersOrderedByLoginNameTest()
+        {
+            UserProfile seller1 = CreateUser("zvendedor");
+            UserProfile seller2 = CreateUser("mvendedor");
+            UserProfile seller3 = CreateUser("avendedor");
+
+            Category category = CreateCategory();
+
+            CreateProduct(seller1, category, "Portatil");
+            CreateProduct(seller2, category, "Monitor");
+            CreateProduct(seller3, category, "Teclado");
+
+            var result = sellerService.FindAllSellers().ToList();
+
+            Assert.IsTrue(result.IndexOf(seller3.loginName)
+                < result.IndexOf(seller2.loginName));
+
+            Assert.IsTrue(result.IndexOf(seller2.loginName)
+                < result.IndexOf(seller1.loginName));
         }
 
         #endregion

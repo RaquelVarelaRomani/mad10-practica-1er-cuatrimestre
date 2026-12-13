@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Es.Udc.DotNet.ModelUtil.Transactions;
 using Es.Udc.DotNet.PracticaMAD.Model.TagDao;
 using Es.Udc.DotNet.PracticaMAD.Model.CommentDao;
@@ -73,6 +74,17 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Obtiene las etiquetas asociadas a un producto.
+        /// </summary>
+        [Transactional]
+        public List<TagVO> FindTagsByProductId(long productId)
+        {
+            return tagDao.FindByProductId(productId)
+                .Select(t => new TagVO(t.tagId, t.tagName))
+                .ToList();
         }
     }
 }

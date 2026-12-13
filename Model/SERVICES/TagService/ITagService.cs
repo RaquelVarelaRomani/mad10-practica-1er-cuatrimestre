@@ -24,5 +24,11 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
         /// <returns>Lista de etiquetas con sus frecuencias.</returns>
         [Transactional]
         List<TagVO> GetAllTags();
+
+        /// <summary>
+        /// Obtiene las etiquetas asociadas a un producto.
+        /// </summary>
+        [Transactional]
+        List<TagVO> FindTagsByProductId(long productId);
     }
 }

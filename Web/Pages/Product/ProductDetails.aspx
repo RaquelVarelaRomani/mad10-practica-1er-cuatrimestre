@@ -63,6 +63,37 @@
             </div>
 
         </asp:Panel>
+        
+        <asp:Panel ID="pnlProductTags" runat="server"
+            Visible="false"
+            CssClass="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body p-4" id="tags">
+
+                <h2 class="h5 fw-bold mb-3">
+                    <asp:Localize ID="lclProductTags" runat="server"
+                        meta:resourcekey="lclProductTags" />
+                </h2>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <asp:Repeater ID="rptProductTags" runat="server">
+                        <ItemTemplate>
+
+                            <a href='<%# TagUrl(Eval("TagId")) %>'
+                                class="badge rounded-pill bg-light text-primary border text-decoration-none">
+                                <%#: Eval("TagName") %>
+                            </a>
+
+                        </ItemTemplate>
+                    </asp:Repeater>
+
+                </div>
+
+            </div>
+
+        </asp:Panel>
+
 
         <asp:Panel ID="pnlCommentAdded" runat="server"
             Visible="false" CssClass="alert alert-success" role="status">
@@ -143,6 +174,29 @@
                         <asp:BoundField DataField="Text"
                             HtmlEncode="true"
                             meta:resourcekey="colComment" />
+
+                        <asp:TemplateField meta:resourcekey="colTags">
+                            <ItemTemplate>
+
+                                <div class="d-flex flex-wrap gap-1">
+
+                                    <asp:Repeater ID="rptCommentTags" runat="server"
+                                        DataSource='<%# Eval("Tags") %>'>
+
+                                        <ItemTemplate>
+                                            <a href='<%# TagUrl(Eval("TagId")) %>'
+                                                class="badge rounded-pill bg-light text-primary border text-decoration-none">
+                                                <%#: Eval("TagName") %>
+                                            </a>
+                                        </ItemTemplate>
+
+                                    </asp:Repeater>
+
+                                </div>
+
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
                         <asp:TemplateField meta:resourcekey="colStatus">
                             <ItemTemplate>
 
@@ -153,6 +207,7 @@
 
                             </ItemTemplate>
                         </asp:TemplateField>
+
                         <asp:TemplateField meta:resourcekey="colActions">
                             <ItemTemplate>
 

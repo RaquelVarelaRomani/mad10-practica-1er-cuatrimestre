@@ -126,6 +126,9 @@
   <data name="errInvalidComment" xml:space="preserve">
     <value>El comentario debe contener entre 1 y 1000 caracteres</value>
   </data>
+  <data name="errInvalidTag" xml:space="preserve">
+    <value>Las etiquetas no pueden superar los 50 caracteres</value>
+  </data>
   <data name="errNotAuthor" xml:space="preserve">
     <value>No puedes modificar un comentario de otro usuario</value>
   </data>
@@ -135,11 +138,23 @@
   <data name="lclCommentHint.Text" xml:space="preserve">
     <value>Escribe un comentario de hasta 1000 caracteres</value>
   </data>
+  <data name="lclExistingTags.Text" xml:space="preserve">
+    <value>Selecciona las etiquetas existentes que quieras utilizar</value>
+  </data>
+  <data name="lclNewTags.Text" xml:space="preserve">
+    <value>Nuevas etiquetas</value>
+  </data>
+  <data name="lclNewTagsHint.Text" xml:space="preserve">
+    <value>Escribe las etiquetas separadas por  comas o saltos de línea. Máximo 50 caracteres por etiqueta</value>
+  </data>
   <data name="lclNotFound.Text" xml:space="preserve">
     <value>No se ha encontrado el comentario solicitado</value>
   </data>
   <data name="lclProduct.Text" xml:space="preserve">
     <value>Producto</value>
+  </data>
+  <data name="lclTags.Text" xml:space="preserve">
+    <value>Etiquetas (opcional)</value>
   </data>
   <data name="lclTitle.Text" xml:space="preserve">
     <value>Modificar comentario</value>

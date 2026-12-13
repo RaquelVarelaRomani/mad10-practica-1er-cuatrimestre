@@ -165,4 +165,10 @@
   <data name="lnkAddComment.Text" xml:space="preserve">
     <value>Añadir comentario</value>
   </data>
+  <data name="colTags.HeaderText" xml:space="preserve">
+    <value>Etiquetas</value>
+  </data>
+  <data name="lnkViewTags.Text" xml:space="preserve">
+    <value>Ver etiquetas</value>
+  </data>
 </root>

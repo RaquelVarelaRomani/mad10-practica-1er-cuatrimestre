@@ -114,6 +114,33 @@ namespace Es.Udc.DotNet.PracticaMAD.Web.Pages.Product
         protected global::System.Web.UI.WebControls.Literal litSellerName;
 
         /// <summary>
+        /// Control pnlProductTags.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlProductTags;
+
+        /// <summary>
+        /// Control lclProductTags.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Localize lclProductTags;
+
+        /// <summary>
+        /// Control rptProductTags.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptProductTags;
+
+        /// <summary>
         /// Control pnlCommentAdded.
         /// </summary>
         /// <remarks>

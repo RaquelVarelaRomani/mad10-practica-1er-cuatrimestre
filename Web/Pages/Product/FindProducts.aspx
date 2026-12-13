@@ -63,6 +63,16 @@
 
                             </ItemTemplate>
                         </asp:TemplateField>
+                        <asp:TemplateField meta:resourcekey="colTags">
+                            <ItemTemplate>
+
+                                <asp:HyperLink ID="lnkViewTags" runat="server"
+                                    NavigateUrl='<%# ProductDetailsUrl(Eval("ProductId")) + "#tags" %>'
+                                    Visible='<%# HasTags(Eval("ProductId")) %>'
+                                    meta:resourcekey="lnkViewTags" />
+
+                            </ItemTemplate>
+                        </asp:TemplateField>
                     </Columns>
                 </asp:GridView>
             </div>
