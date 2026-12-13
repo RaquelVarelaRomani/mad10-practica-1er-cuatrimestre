@@ -2,7 +2,6 @@
 using Es.Udc.DotNet.PracticaMAD.Web.HTTP.Session;
 using Es.Udc.DotNet.ModelUtil.IoC;
 using Es.Udc.DotNet.ModelUtil.Log;
-using Ninject;
 using System;
 
 namespace Es.Udc.DotNet.PracticaMAD.Web
@@ -57,9 +56,17 @@ namespace Es.Udc.DotNet.PracticaMAD.Web
 
         protected void Application_End(object sender, EventArgs e)
         {
-            ((IKernel)Application["kernelIoC"]).Dispose();
+            IoCManagerNinject manager =
+                Application["managerIoC"] as IoCManagerNinject;
 
-            LogManager.RecordMessage("NInject kernel container disposed", MessageType.Info);
+            if (manager != null)
+            {
+                manager.Dispose();
+
+                LogManager.RecordMessage(
+                    "NInject kernel container disposed",
+                    MessageType.Info);
+            }
         }
     }
 }

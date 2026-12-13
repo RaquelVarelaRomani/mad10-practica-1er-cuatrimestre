@@ -66,5 +66,13 @@ namespace Es.Udc.DotNet.PracticaMAD.HTTP.Util.IoC
                 kernel.Components.Get<ICache>().Clear(context);
             }
         }
+        public void Dispose()
+        {
+            if (kernel != null)
+            {
+                kernel.Dispose();
+                kernel = null;
+            }
+        }
     }
 }
