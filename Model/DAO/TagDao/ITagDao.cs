@@ -40,6 +40,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.TagDao
         /// Obtiene las etiquetas asociadas a los comentarios de un producto.
         /// </summary>
         List<Tag> FindByProductId(long productId);
+
+        /// <summary>
+        /// Obtiene todas las etiquetas junto con su frecuencia de uso.
+        /// </summary>
+        /// <returns>Lista de etiquetas con el numero de comentarios asociados.</returns>
+        List<(long TagId, string TagName, int Frequency)> FindAllWithFrequency();
     }
 }
 

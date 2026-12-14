@@ -79,5 +79,19 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.TagDao
                 .OrderBy(t => t.tagName)
                 .ToList();
         }
+        public List<(long TagId, string TagName, int Frequency)> FindAllWithFrequency()
+        {
+            return Context.Set<Tag>()
+                .OrderBy(t => t.tagName)
+                .Select(t => new
+                {
+                    t.tagId,
+                    t.tagName,
+                    Frequency = t.Comments.Count()
+                })
+                .ToList()
+                .Select(t => (t.tagId, t.tagName, t.Frequency))
+                .ToList();
+        }
     }
 }

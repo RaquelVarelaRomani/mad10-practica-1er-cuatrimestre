@@ -3,19 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using Es.Udc.DotNet.ModelUtil.Transactions;
 using Es.Udc.DotNet.PracticaMAD.Model.TagDao;
-using Es.Udc.DotNet.PracticaMAD.Model.CommentDao;
 
 namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
 {
     public class TagService : ITagService
     {
         private readonly ITagDao tagDao;
-        private readonly ICommentDao commentDao;
 
-        public TagService(ITagDao tagDao, ICommentDao commentDao)
+        public TagService(ITagDao tagDao)
         {
             this.tagDao = tagDao;
-            this.commentDao = commentDao;
         }
 
         /// <summary>
@@ -55,25 +52,12 @@ namespace Es.Udc.DotNet.PracticaMAD.Model.SERVICES
         [Transactional]
         public List<TagVO> GetAllTags()
         {
-            List<TagVO> result = new List<TagVO>();
-
-            List<Tag> tags = tagDao.FindAll();
-
-            foreach (Tag tag in tags)
-            {
-                int frequency =
-                    commentDao.GetNumberOfCommentsByTag(tag.tagId);
-
-                TagVO tagVO = new TagVO(
-                    tag.tagId,
-                    tag.tagName,
-                    frequency
-                );
-
-                result.Add(tagVO);
-            }
-
-            return result;
+            return tagDao.FindAllWithFrequency()
+                .Select(t => new TagVO(
+                    t.TagId,
+                    t.TagName,
+                    t.Frequency))
+                .ToList();
         }
 
         /// <summary>
